@@ -194,9 +194,25 @@
   .tile svg { width: 40px; height: 40px; flex-shrink: 0; }
   .tile:hover { border-color: var(--grid-border); }
   .tile.active { border-color: var(--mul); background: #E6FAF8; }
+  /* settings drawer colours (css/kit.css reads these from body) */
+  body { --kit-bg: rgba(255, 249, 240, 0.95); --kit-ink: #2D2D2D; --kit-accent: #2AA099; }
+  /* top links */
+  .topnav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .topnav a {
+    font-family: 'Fredoka One', cursive; font-size: 1rem; padding: 6px 14px; border-radius: 50px;
+    background: white; color: var(--text-dark); border: 3px solid var(--grid-border);
+    text-decoration: none; box-shadow: var(--shadow);
+  }
 </style>
+  <link rel="stylesheet" href="css/kit.css">
 </head>
 <body>
+
+<nav class="topnav" aria-label="pages">
+  <a href="index.html">Start</a>
+  <a href="about.html">About</a>
+  <a href="index.html#gridTool">1.0 grid</a>
+</nav>
 
 <div class="mode-pill" id="modePill"></div>
 
@@ -228,10 +244,6 @@
 </button>
 <nav class="menu" id="menu"></nav>
 
-<div class="corner">
-  <a href="about.html" title="About">?</a>
-  <a href="index.html" title="Back to Add and Multiply">1.0</a>
-</div>
 
 <script>
 // ── palette (same 10 colors as 1.0) ───────────────────────
@@ -273,6 +285,7 @@ function fmt(x) {
 // ── state ─────────────────────────────────────────────────
 let A = 3, B = 4;
 let mode = null;
+let currentId = 'groups';
 let timers = [], raf = 0;
 function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 function stopAnims() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
@@ -897,6 +910,7 @@ function setMode(id) {
   if (!MODES[id]) id = 'groups';
   if (mode && mode.exit) mode.exit();
   mode = MODES[id];
+  currentId = id;
   if (mode.enter) mode.enter();
   // fit the shared numbers into this view's range
   const fit = (v, which) => {
@@ -916,9 +930,42 @@ function setMode(id) {
   mode.draw();
   history.replaceState(null, '', '#' + id);
   document.title = `${mode.name} · Multiplication 2.0`;
+  if (window.Kit) Kit.setContext(mode.name + ' view');
 }
 window.addEventListener('hashchange', () => setMode(location.hash.slice(1)));
 setMode(location.hash.slice(1) || 'groups');
+</script>
+<script src="js/kit.js"></script>
+<script>
+  Kit.init({ site: 'Multiply', version: '2.0.0', date: '2026-12-21', key: 'multiply',
+    log: [
+    { version: '2.0.0', date: '2026-12-21', changes: [
+      'Start screen on the first page: Groups, Array, Split, and All ten ways.',
+      'Settings drawer (⚙️) on every page: About this version, This page, Notes for improvement, Version log.',
+      'Notes are saved on this device only and sent nowhere.',
+      'Page links moved from the bottom-right corner so they no longer sit under the ⚙️ button.',
+      'Research, schematic, TODO and convo files added (research/, schematic.md, TODO.md, convo/).',
+      'Previous site kept in Archive/V1.'
+    ] },
+    { version: '2.0', date: '2026-10-26', changes: [
+      'Multiplication 2.0 (git 01c7e39): ten visual ways behind a menu: Groups, Array, Split, Jumps, Stretch, Sticks, Triangles, Circle, Dots, Table.',
+      'About page with sources and what each view took from them.',
+      'Add and Multiply grid at 1.3.0: groups colour rows or columns of the rectangle; flip keeps the picker numbers; hold-to-repeat cannot stick; the grid fits phone widths; tap shows numbers on touch.'
+    ] },
+    { version: 'initial', date: '2026-10-10', changes: [
+      'First commit (git 0cf49ba): the Add and Multiply grid. The commit message has no version number or description.'
+    ] }
+  ] });
+  function resetNums() {
+    A = 3; B = 4;
+    if (MODES.sticks) MODES.sticks.two = false;
+    setMode(currentId);
+  }
+  Kit.addSection('This page', function (box) {
+    var p = document.createElement('p'); p.textContent = 'The numbers stay the same when you switch views. Reset puts them back to 3 and 4.'; box.appendChild(p);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kit-btn'; b.textContent = 'Reset numbers';
+    b.addEventListener('click', resetNums); box.appendChild(b);
+  });
 </script>
 </body>
 </html>

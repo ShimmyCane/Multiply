@@ -292,12 +292,46 @@
   .v2-link:active { transform: translateY(3px);  box-shadow: 0 2px 0 #2AA099; }
   .v2-link .sym { font-size: 1.4rem; line-height: 1; }
   @media (max-width: 500px) { .v2-link { padding: 9px 14px; font-size: 1rem; } }
+  /* settings drawer colours (css/kit.css reads these from body) */
+  body { --kit-bg: rgba(255, 249, 240, 0.95); --kit-ink: #2D2D2D; --kit-accent: #2AA099; }
+  /* start here */
+  .start { width: 100%; max-width: 560px; margin-bottom: 18px; }
+  .start h2 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; text-align: center; margin-bottom: 10px; color: var(--text-dark); }
+  .start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .start-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 92px; padding: 10px 12px; border-radius: 22px;
+    border: 3px solid var(--grid-border); background: white; box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+    text-decoration: none; color: var(--text-dark); font-family: 'Fredoka One', cursive; font-size: 1.35rem;
+  }
+  .start-btn small { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; color: #777; }
+  .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+  .start-btn.wide { grid-column: 1 / -1; background: var(--mul); color: white; border-color: var(--mul-b); }
+  .start-btn.wide small { color: #E8FFFD; }
+  .grid-tool-note { font-family: 'Fredoka One', cursive; font-size: 0.95rem; color: #999; text-align: center; margin: 6px 0 14px; }
+  @media (max-width: 500px) {
+    .start-grid { gap: 8px; }
+    .start-btn { min-height: 84px; padding: 8px 4px; font-size: 1.15rem; border-width: 3px; }
+    .start-btn small { font-size: 0.74rem; line-height: 1.2; }
+  }
 </style>
+  <link rel="stylesheet" href="css/kit.css">
 </head>
 <body>
 
 <h1>Add and Multiply</h1>
-<p class="subtitle">v1.3.0</p>
+
+<section class="start" aria-labelledby="startHead">
+  <h2 id="startHead">Start here: pick a picture</h2>
+  <div class="start-grid">
+    <a class="start-btn" href="multiply2.html#groups">Groups<small>bags of the same size</small></a>
+    <a class="start-btn" href="multiply2.html#array">Array<small>rows and columns</small></a>
+    <a class="start-btn" href="multiply2.html#split">Split<small>cut it into parts</small></a>
+    <a class="start-btn wide" href="multiply2.html">All ten ways<small>pick one from the ☰ menu</small></a>
+  </div>
+</section>
+
+<p class="grid-tool-note" id="gridTool">Grid tool · v1.3.0</p>
 
 <!-- pickers -->
 <div class="controls">
@@ -361,7 +395,6 @@
   <span class="audio-lbl">Read aloud</span>
 </div>
 
-<a class="v2-link" href="multiply2.html" title="Multiplication 2.0"><span class="sym">×</span> 2.0 →</a>
 
 <script>
 // ── state ─────────────────────────────────────────────────
@@ -485,6 +518,7 @@ function renderNow() {
 
 // ── UI update ─────────────────────────────────────────────
 function updateUI() {
+  if (window.Kit) Kit.setContext(mode === 'add' ? 'Add grid' : mulView === 'rect' ? 'Multiply grid' : mulView === 'groups-a' ? 'Multiply: rows as groups' : 'Multiply: columns as groups');
   // equation card
   const card = document.getElementById('eqCard');
   card.className = 'eq-card ' + (mode==='add' ? 'mode-add' : 'mode-mul');
@@ -604,6 +638,41 @@ gridEl.addEventListener('click', () => {
 // ── init ──────────────────────────────────────────────────
 updateUI();
 renderNow();
+
+// ── reset (settings drawer) ───────────────────────────────
+function resetNums() {
+  numA = 5; numB = 8; mulView = 'rect';
+  document.getElementById('dispA').textContent = numA;
+  document.getElementById('dispB').textContent = numB;
+  updateUI(); flood();
+}
+</script>
+<script src="js/kit.js"></script>
+<script>
+  Kit.init({ site: 'Multiply', version: '2.0.0', date: '2026-12-21', key: 'multiply',
+    log: [
+    { version: '2.0.0', date: '2026-12-21', changes: [
+      'Start screen on the first page: Groups, Array, Split, and All ten ways.',
+      'Settings drawer (⚙️) on every page: About this version, This page, Notes for improvement, Version log.',
+      'Notes are saved on this device only and sent nowhere.',
+      'Page links moved from the bottom-right corner so they no longer sit under the ⚙️ button.',
+      'Research, schematic, TODO and convo files added (research/, schematic.md, TODO.md, convo/).',
+      'Previous site kept in Archive/V1.'
+    ] },
+    { version: '2.0', date: '2026-10-26', changes: [
+      'Multiplication 2.0 (git 01c7e39): ten visual ways behind a menu: Groups, Array, Split, Jumps, Stretch, Sticks, Triangles, Circle, Dots, Table.',
+      'About page with sources and what each view took from them.',
+      'Add and Multiply grid at 1.3.0: groups colour rows or columns of the rectangle; flip keeps the picker numbers; hold-to-repeat cannot stick; the grid fits phone widths; tap shows numbers on touch.'
+    ] },
+    { version: 'initial', date: '2026-10-10', changes: [
+      'First commit (git 0cf49ba): the Add and Multiply grid. The commit message has no version number or description.'
+    ] }
+  ] });
+  Kit.addSection('This page', function (box) {
+    var p = document.createElement('p'); p.textContent = 'Grid tool only. Put the numbers back to 5 and 8.'; box.appendChild(p);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kit-btn'; b.textContent = 'Reset numbers';
+    b.addEventListener('click', resetNums); box.appendChild(b);
+  });
 </script>
 </body>
 </html>
