@@ -5,126 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>Multiplication 2.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FFF9F0;
-    --mul: #4ECDC4; --mul-b: #2AA099;
-    --grid-border: #E8D5C0;
-    --text-dark: #2D2D2D;
-    --soft: #F5EFE6;
-    --shadow: 0 4px 0 rgba(0,0,0,0.12);
-  }
-
+  /* Layout only. Colours and box rules come from css/look.css. */
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--text-dark);
-    min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
-    padding: 14px 16px 96px;
-    background-image:
-      radial-gradient(circle at 20% 20%, #FFE4E1 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, #E0F7FA 0%, transparent 40%);
+    padding: 14px 16px 104px;
     user-select: none; -webkit-user-select: none;
   }
 
+  /* ── top links ── */
+  .topnav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .topnav a {
+    font-family: var(--font-display); text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.5px;
+    padding: 6px 14px; background: var(--white); color: var(--ink);
+    border: var(--line); border-radius: var(--radius); box-shadow: var(--hard);
+    text-decoration: none;
+  }
+  .topnav a:hover { background: var(--accent2); }
+  .topnav a:active { transform: translate(4px, 4px); box-shadow: none; }
+
   /* ── header ── */
   .mode-pill {
-    display: flex; align-items: center; gap: 8px;
-    font-family: 'Fredoka One', cursive; font-size: 1.35rem;
-    background: white; border: 3px solid var(--grid-border);
-    border-radius: 50px; padding: 4px 18px 4px 6px;
-    box-shadow: var(--shadow); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 1.6rem; text-transform: uppercase;
+    background: var(--accent2); color: var(--ink);
+    border: var(--line); border-radius: var(--radius);
+    padding: 4px 20px 4px 8px; box-shadow: var(--hard); margin-bottom: 14px;
   }
-  .mode-pill svg { width: 36px; height: 36px; }
+  .mode-pill svg { width: 40px; height: 40px; }
 
   .top {
     display: flex; align-items: center; justify-content: center;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
   }
   .top.hide-pickers .num-control, .top.hide-pickers .sym-x { display: none; }
   .num-control {
     display: flex; align-items: center;
-    background: white; border-radius: 50px;
-    box-shadow: var(--shadow); overflow: hidden;
-    border: 3px solid var(--grid-border);
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard); overflow: hidden;
   }
   .num-btn {
-    width: 42px; height: 42px;
-    font-size: 1.4rem; border: none; background: transparent;
-    cursor: pointer; color: var(--text-dark);
-    font-family: 'Fredoka One', cursive; line-height: 1;
-    touch-action: none;
+    width: 48px; height: 48px;
+    font-size: 1.6rem; border: none; background: transparent;
+    cursor: pointer; color: var(--ink); line-height: 1; touch-action: none;
   }
-  .num-btn:hover  { background: #F0F0F0; }
-  .num-btn:active { background: #E4E4E4; }
+  .num-btn:hover  { background: var(--accent2); }
+  .num-btn:active { background: var(--accent); }
   .num-display {
-    font-family: 'Fredoka One', cursive; font-size: 1.6rem;
-    min-width: 50px; text-align: center;
+    font-family: var(--font-display); font-size: 1.8rem;
+    min-width: 52px; text-align: center;
     transition: transform 0.08s;
   }
   .num-display.bump { transform: scale(1.3); }
-  #dispA { color: #E05555; }
-  #dispB { color: #2A70D0; }
-  @media (max-width: 480px) {
-    .top { gap: 6px; }
-    .num-btn { width: 34px; height: 40px; }
-    .num-display { min-width: 36px; font-size: 1.4rem; }
-    .sym-x, .sym-eq { font-size: 1.4rem !important; }
-    .ans { font-size: 1.6rem; min-width: 0; }
-  }
-  .sym-x, .sym-eq { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #CCC; }
+  #dispA { color: var(--first-ink); }
+  #dispB { color: var(--second-ink); }
+  .sym-x, .sym-eq { font-family: var(--font-display); font-size: 2rem; color: var(--ink); }
   .ans {
-    font-family: 'Fredoka One', cursive; font-size: 1.9rem; color: var(--mul-b);
-    min-width: 48px; text-align: center;
+    font-family: var(--font-display); font-size: 2.1rem; color: var(--product-ink);
+    min-width: 52px; text-align: center;
+  }
+  @media (max-width: 480px) {
+    .top { gap: 8px; }
+    .num-btn { width: 40px; height: 44px; }
+    .num-display { min-width: 38px; font-size: 1.5rem; }
+    .sym-x, .sym-eq { font-size: 1.5rem; }
+    .ans { font-size: 1.7rem; min-width: 0; }
   }
 
   /* ── stage ── */
   .stage-wrap {
     width: 100%; max-width: 780px;
-    background: white; border-radius: 22px;
-    border: 3px solid var(--grid-border);
-    box-shadow: 0 8px 0 rgba(0,0,0,0.10);
-    padding: 6px;
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard); padding: 8px;
   }
   #stage { width: 100%; height: auto; display: block; touch-action: none; overflow: hidden; }
-  #stage text { font-family: 'Fredoka One', cursive; }
+  #stage text { font-family: var(--font-display); }
 
   .eq {
-    margin-top: 14px; min-height: 2.2em;
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(1.1rem, 3.6vw, 1.7rem);
-    text-align: center; color: var(--text-dark);
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
+    margin-top: 16px; min-height: 2.2em;
+    font-family: var(--font-display); text-transform: uppercase;
+    font-size: clamp(1.2rem, 3.8vw, 1.8rem);
+    text-align: center; color: var(--ink);
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
   }
-  .eq .o { color: #BBB; }
-  .eq .r { color: var(--mul-b); }
+  .eq .o { color: var(--muted); }
+  .eq .r { color: var(--product-ink); }
+  .chip {
+    display: inline-block; padding: 0 10px; border: var(--line); border-radius: 2px;
+    font-family: var(--font-display);
+  }
 
   /* ── mode tools ── */
   .tools {
-    margin-top: 10px; display: flex; gap: 10px;
+    margin-top: 12px; display: flex; gap: 12px;
     flex-wrap: wrap; justify-content: center; align-items: center;
   }
   .tool {
-    font-family: 'Fredoka One', cursive; font-size: 1.15rem;
-    min-width: 52px; height: 48px; padding: 0 16px;
-    border-radius: 16px; border: 3px solid var(--grid-border);
-    background: white; color: var(--text-dark); cursor: pointer;
-    box-shadow: var(--shadow);
-    transition: transform 0.08s, background 0.15s, color 0.15s;
+    font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.5px;
+    min-width: 56px; height: 54px; padding: 0 16px;
+    border: var(--line); border-radius: var(--radius);
+    background: var(--white); color: var(--ink); cursor: pointer;
+    box-shadow: var(--hard);
   }
-  .tool:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.12); }
-  .tool.on { background: var(--mul); color: white; border-color: var(--mul-b); }
+  .tool:hover { background: var(--accent2); }
+  .tool:active { transform: translate(4px, 4px); box-shadow: none; }
+  .tool.on { background: var(--product); color: var(--ink); }
   .slider {
-    display: flex; align-items: center; gap: 8px;
-    background: white; border: 3px solid var(--grid-border);
-    border-radius: 16px; padding: 6px 14px; box-shadow: var(--shadow);
-    font-family: 'Fredoka One', cursive; font-size: 1.05rem;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    padding: 6px 14px; box-shadow: var(--hard);
+    font-family: var(--font-display); font-size: 1.2rem; text-transform: uppercase;
   }
-  .slider input { width: min(180px, 40vw); accent-color: var(--mul); }
+  .slider input { width: min(180px, 40vw); accent-color: var(--product); }
   .slider output { min-width: 3.2em; text-align: right; }
 
   /* ── svg animation helpers ── */
@@ -144,14 +138,15 @@
   /* ── floating buttons ── */
   .fab {
     position: fixed; bottom: 16px; z-index: 60;
-    width: 60px; height: 60px; border-radius: 50%;
-    border: 3px solid var(--mul-b); background: var(--mul);
-    box-shadow: 0 5px 0 var(--mul-b);
+    width: 60px; height: 60px; border-radius: var(--radius);
+    border: var(--line); background: var(--product);
+    box-shadow: var(--hard);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; transition: transform 0.15s;
   }
-  .fab:active { transform: translateY(3px); }
+  .fab:active { transform: translate(4px, 4px); box-shadow: none; }
   .fab svg { width: 30px; height: 30px; }
+  .fab svg g { fill: var(--ink); }
   #menuBtn { left: 16px; }
   #menuBtn.open svg { transform: rotate(45deg); }
   #menuBtn svg { transition: transform 0.25s; }
@@ -163,22 +158,21 @@
   .corner a {
     height: 48px; min-width: 48px; padding: 0 14px;
     display: flex; align-items: center; justify-content: center;
-    border-radius: 50px; text-decoration: none;
-    font-family: 'Fredoka One', cursive; font-size: 1.05rem;
-    background: white; color: var(--text-dark);
-    border: 3px solid var(--grid-border); box-shadow: var(--shadow);
+    border-radius: var(--radius); text-decoration: none;
+    font-family: var(--font-display); text-transform: uppercase; font-size: 1.05rem;
+    background: var(--white); color: var(--ink);
+    border: var(--line); box-shadow: var(--hard);
   }
-  .corner a:active { transform: translateY(3px); }
+  .corner a:active { transform: translate(4px, 4px); box-shadow: none; }
 
   .menu {
-    position: fixed; left: 16px; bottom: 90px; z-index: 59;
-    width: min(340px, calc(100vw - 32px));
-    max-height: calc(100vh - 120px); overflow-y: auto;
-    background: white; border-radius: 22px;
-    border: 3px solid var(--grid-border);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    position: fixed; left: 16px; bottom: 92px; z-index: 59;
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100vh - 130px); overflow-y: auto;
+    background: var(--white); border-radius: var(--radius);
+    border: var(--line); box-shadow: var(--hard);
     padding: 12px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     transform-origin: bottom left;
     transform: scale(0.6); opacity: 0; pointer-events: none;
     transition: transform 0.2s, opacity 0.2s;
@@ -186,25 +180,17 @@
   .menu.open { transform: scale(1); opacity: 1; pointer-events: auto; }
   .tile {
     display: flex; align-items: center; gap: 8px;
-    padding: 8px; border-radius: 14px;
-    border: 3px solid transparent; background: var(--soft);
-    font-family: 'Fredoka One', cursive; font-size: 1rem;
-    color: var(--text-dark); cursor: pointer; text-align: left;
+    padding: 8px; border-radius: var(--radius);
+    border: var(--line); background: var(--white);
+    font-family: var(--font-display); font-size: 1.1rem; text-transform: uppercase;
+    color: var(--ink); cursor: pointer; text-align: left;
   }
   .tile svg { width: 40px; height: 40px; flex-shrink: 0; }
-  .tile:hover { border-color: var(--grid-border); }
-  .tile.active { border-color: var(--mul); background: #E6FAF8; }
-  /* settings drawer colours (css/kit.css reads these from body) */
-  body { --kit-bg: rgba(255, 249, 240, 0.95); --kit-ink: #2D2D2D; --kit-accent: #2AA099; }
-  /* top links */
-  .topnav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-  .topnav a {
-    font-family: 'Fredoka One', cursive; font-size: 1rem; padding: 6px 14px; border-radius: 50px;
-    background: white; color: var(--text-dark); border: 3px solid var(--grid-border);
-    text-decoration: none; box-shadow: var(--shadow);
-  }
+  .tile:hover { background: var(--accent2); }
+  .tile.active { background: var(--product); }
 </style>
   <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/look.css">
 </head>
 <body>
 
@@ -237,19 +223,43 @@
 <div class="tools" id="tools"></div>
 
 <button class="fab" id="menuBtn" aria-label="ways to see multiplication">
-  <svg viewBox="0 0 30 30"><g fill="white">
-    <rect x="3" y="3" width="10" height="10" rx="3"/><rect x="17" y="3" width="10" height="10" rx="3"/>
-    <rect x="3" y="17" width="10" height="10" rx="3"/><rect x="17" y="17" width="10" height="10" rx="3"/>
+  <svg viewBox="0 0 30 30"><g>
+    <rect x="3" y="3" width="10" height="10" rx="2"/><rect x="17" y="3" width="10" height="10" rx="2"/>
+    <rect x="3" y="17" width="10" height="10" rx="2"/><rect x="17" y="17" width="10" height="10" rx="2"/>
   </g></svg>
 </button>
 <nav class="menu" id="menu"></nav>
 
 
 <script>
-// ── palette (same 10 colors as 1.0) ───────────────────────
-const PAL = ['#FF6B6B','#FFD166','#4ECDC4','#A78BFA','#F97316','#34D399','#60A5FA','#F472B6','#FACC15','#86EFAC'];
-const DARK = ['#D94F4F','#C9A010','#2FAF9F','#7050D0','#C05808','#18A06A','#2A70D0','#C03880','#C09000','#3A9A60'];
-const COL_A = '#FF6B6B', COL_B = '#60A5FA', COL_M = '#4ECDC4';
+// ── colours ───────────────────────────────────────────────
+// All colours come from css/look.css, so the look changes in one place.
+// Meanings, in every view: first number = red, second number = blue, product = green.
+// Group colours (PAL) are only for telling groups apart: none is red, blue or green.
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const INK = css('--ink'), WHITE = css('--white'), PAPER = css('--paper'), MUTED = css('--muted');
+const COL_A = css('--first'), COL_A_INK = css('--first-ink');
+const COL_B = css('--second'), COL_B_INK = css('--second-ink');
+const COL_M = css('--product'), COL_M_INK = css('--product-ink');
+const TINT = css('--product-tint'), YEL = css('--accent2'), EMPTY = css('--empty');
+const PAL = [0,1,2,3,4,5,6,7,8,9].map(i => css('--g' + i));
+
+// luminance of a #rrggbb colour
+function lum(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => {
+    v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+// the text colour (ink or white) with the better contrast on a fill
+function txtOn(bg) {
+  const L = lum(bg);
+  const withInk = (L + 0.05) / (lum(INK) + 0.05), withWhite = 1.05 / (L + 0.05);
+  return withInk >= withWhite ? INK : WHITE;
+}
+// an equation term in a coloured box (used where the colour must be readable on paper)
+function chip(c, text) { return `<span class="chip" style="background:${c};color:${txtOn(c)}">${text}</span>`; }
 
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
@@ -263,7 +273,7 @@ function el(tag, attrs = {}, parent = stage) {
 }
 function txt(x, y, s, attrs = {}, parent = stage) {
   const t = el('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
-                         'font-size': 22, fill: '#2D2D2D', ...attrs }, parent);
+                         'font-size': 22, fill: INK, ...attrs }, parent);
   t.textContent = s;
   return t;
 }
@@ -297,7 +307,7 @@ stage.addEventListener('pointermove', e => { if (drag) drag(svgPoint(e)); });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t =>
   stage.addEventListener(t, () => { if (drag) { drag = null; mode.draw(); } }));
 function knob(x, y, color, onMove, r = 16) {
-  const k = el('circle', { cx: x, cy: y, r, fill: 'white', stroke: color, 'stroke-width': 5, class: 'knob' });
+  const k = el('circle', { cx: x, cy: y, r, fill: WHITE, stroke: color, 'stroke-width': 5, class: 'knob' });
   k.addEventListener('pointerdown', e => { e.preventDefault(); stage.setPointerCapture(e.pointerId); drag = onMove; });
   return k;
 }
@@ -326,8 +336,8 @@ function slider(label, min, max, step, value, onInput, show = v => v) {
 function eq(html) { document.getElementById('eq').innerHTML = html; }
 const X = '<span class="o">×</span>', EQ = '<span class="o">=</span>', PLUS = '<span class="o">+</span>';
 function R(v) { return `<span class="r">${v}</span>`; }
-function cA(v) { return `<span style="color:${COL_A}">${v}</span>`; }
-function cB(v) { return `<span style="color:${COL_B}">${v}</span>`; }
+function cA(v) { return `<span style="color:${COL_A_INK}">${v}</span>`; }
+function cB(v) { return `<span style="color:${COL_B_INK}">${v}</span>`; }
 
 // ── MODES ─────────────────────────────────────────────────
 const MODES = {};
@@ -335,8 +345,8 @@ const MODES = {};
 // 1. equal groups ─────────────────────────────────────────
 MODES.groups = {
   name: 'Groups',
-  icon: `<circle cx="11" cy="14" r="8" fill="#FFD6D6" stroke="#FF6B6B" stroke-width="2"/><circle cx="29" cy="14" r="8" fill="#FFF0C8" stroke="#FFD166" stroke-width="2"/><circle cx="20" cy="29" r="8" fill="#D3F4F1" stroke="#4ECDC4" stroke-width="2"/>
-         <g fill="#FF6B6B"><circle cx="8" cy="14" r="2"/><circle cx="14" cy="14" r="2"/></g><g fill="#E0A820"><circle cx="26" cy="14" r="2"/><circle cx="32" cy="14" r="2"/></g><g fill="#2FAF9F"><circle cx="17" cy="29" r="2"/><circle cx="23" cy="29" r="2"/></g>`,
+  icon: `<circle cx="11" cy="14" r="8" fill="${PAL[0]}" fill-opacity="0.4" stroke="${INK}" stroke-width="2.5"/><circle cx="29" cy="14" r="8" fill="${PAL[6]}" fill-opacity="0.4" stroke="${INK}" stroke-width="2.5"/><circle cx="20" cy="29" r="8" fill="${PAL[7]}" fill-opacity="0.4" stroke="${INK}" stroke-width="2.5"/>
+         <g fill="${INK}"><circle cx="8" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="26" cy="14" r="2"/><circle cx="32" cy="14" r="2"/><circle cx="17" cy="29" r="2"/><circle cx="23" cy="29" r="2"/></g>`,
   a: [1, 10], b: [1, 10],
   draw() {
     clear();
@@ -349,13 +359,13 @@ MODES.groups = {
       const cx = 10 + cw * (i % cols + 0.5), cy = 10 + ch * (Math.floor(i / cols) + 0.5);
       const outer = el('g', { transform: `translate(${cx},${cy})`, class: 'fade cell-hit' });
       const g = el('g', {}, outer);
-      el('circle', { r: size / 2, fill: PAL[i], 'fill-opacity': 0.2, stroke: PAL[i], 'stroke-width': 4 }, g);
+      el('circle', { r: size / 2, fill: PAL[i % 10], 'fill-opacity': 0.4, stroke: INK, 'stroke-width': 4 }, g);
       const dc = Math.ceil(Math.sqrt(k)), dr = Math.ceil(k / dc);
       const sp = size * 0.62 / Math.max(dc, dr, 1.6);
       for (let j = 0; j < k; j++) {
         const row = Math.floor(j / dc), inRow = row === dr - 1 ? k - row * dc : dc;
         el('circle', { cx: (j % dc - (inRow - 1) / 2) * sp, cy: (row - (dr - 1) / 2) * sp,
-                       r: sp * 0.36, fill: DARK[i] }, g);
+                       r: sp * 0.36, fill: INK }, g);
       }
       outer.addEventListener('click', () => { stopAnims(); this.light(i); });
       this.bags.push({ outer, g });
@@ -363,8 +373,8 @@ MODES.groups = {
     const chipW = 580 / n;
     for (let i = 0; i < n; i++) {
       const g = el('g', { class: 'fade' });
-      el('rect', { x: 10 + chipW * i + 3, y: 352, width: chipW - 6, height: 52, rx: 12, fill: PAL[i] }, g);
-      txt(10 + chipW * (i + 0.5), 378, (i + 1) * k, { fill: 'white', 'font-size': Math.min(26, chipW * 0.42) }, g);
+      el('rect', { x: 10 + chipW * i + 3, y: 352, width: chipW - 6, height: 52, rx: 4, fill: PAL[i % 10], stroke: INK, 'stroke-width': 3 }, g);
+      txt(10 + chipW * (i + 0.5), 378, (i + 1) * k, { fill: txtOn(PAL[i % 10]), 'font-size': Math.min(26, chipW * 0.42) }, g);
       this.chips.push(g);
     }
     eq(`${cA(n)} groups of ${cB(k)} ${EQ} ${R(n * k)}`);
@@ -388,7 +398,7 @@ MODES.groups = {
 // 2. array + turn ─────────────────────────────────────────
 MODES.array = {
   name: 'Array',
-  icon: `<g fill="#4ECDC4">${[0,1,2,3].map(r => [0,1,2].map(c => `<circle cx="${9+c*11}" cy="${6+r*9.5}" r="3.6"/>`).join('')).join('')}</g>`,
+  icon: `<g fill="${COL_M}" stroke="${INK}" stroke-width="0.8">${[0,1,2,3].map(r => [0,1,2].map(c => `<circle cx="${9+c*11}" cy="${6+r*9.5}" r="3.6"/>`).join('')).join('')}</g>`,
   a: [1, 12], b: [1, 12],
   rot: false, color: 'rows',
   draw() {
@@ -400,7 +410,7 @@ MODES.array = {
     for (let r = 0; r < A; r++) for (let c = 0; c < B; c++) {
       const ci = this.color === 'rows' ? r : this.color === 'cols' ? c : -1;
       el('circle', { cx: (c - (B - 1) / 2) * u, cy: (r - (A - 1) / 2) * u, r: u * 0.36,
-                     fill: ci < 0 ? COL_M : PAL[ci % 10], class: 'pop',
+                     fill: ci < 0 ? COL_M : PAL[ci % 10], stroke: INK, 'stroke-width': 1.5, class: 'pop',
                      style: `animation-delay:${(r + c) * 25}ms` }, g);
     }
     this.g = g; this.u = u;
@@ -412,11 +422,11 @@ MODES.array = {
     const lab = this.lab = el('g', { class: 'pop' });
     const top = 210 - rowsN * u / 2 - 14, left = 300 - colsN * u / 2 - 14;
     el('line', { x1: 300 - colsN * u / 2 + 6, y1: top, x2: 300 + colsN * u / 2 - 6, y2: top,
-                 stroke: COL_B, 'stroke-width': 4, 'stroke-linecap': 'round' }, lab);
-    txt(300, top - 18, colsN, { fill: COL_B, 'font-size': 26 }, lab);
+                 stroke: COL_B, 'stroke-width': 5, 'stroke-linecap': 'round' }, lab);
+    txt(300, top - 18, colsN, { fill: COL_B_INK, 'font-size': 26 }, lab);
     el('line', { x1: left, y1: 210 - rowsN * u / 2 + 6, x2: left, y2: 210 + rowsN * u / 2 - 6,
-                 stroke: COL_A, 'stroke-width': 4, 'stroke-linecap': 'round' }, lab);
-    txt(left - 20, 210, rowsN, { fill: COL_A, 'font-size': 26 }, lab);
+                 stroke: COL_A, 'stroke-width': 5, 'stroke-linecap': 'round' }, lab);
+    txt(left - 20, 210, rowsN, { fill: COL_A_INK, 'font-size': 26 }, lab);
     const r = this.rot ? B : A, c = this.rot ? A : B;
     eq(this.rot
       ? `${cA(A)} ${X} ${cB(B)} ${EQ} ${cB(B)} ${X} ${cA(A)} ${EQ} ${R(A * B)}`
@@ -439,7 +449,7 @@ MODES.array = {
 // 3. area split (distributive) ────────────────────────────
 MODES.split = {
   name: 'Split',
-  icon: `<rect x="4" y="8" width="20" height="24" fill="#FF6B6B"/><rect x="24" y="8" width="12" height="24" fill="#FFD166"/><rect x="4" y="8" width="32" height="24" fill="none" stroke="#2D2D2D" stroke-width="2"/>`,
+  icon: `<rect x="4" y="8" width="20" height="24" fill="${PAL[0]}" stroke="${INK}" stroke-width="2"/><rect x="24" y="8" width="12" height="24" fill="${PAL[6]}" stroke="${INK}" stroke-width="2"/>`,
   a: [1, 12], b: [1, 12],
   sx: 2, sy: 0,
   reset() { this.sx = B > 5 ? 5 : Math.floor(B / 2); this.sy = 0; },
@@ -456,24 +466,22 @@ MODES.split = {
       const h = ys[i + 1] - ys[i], w = xs[j + 1] - xs[j];
       const ci = [0, 1, 6, 5][i * 2 + j];
       const rx = x0 + xs[j] * u, ry = y0 + ys[i] * u;
-      el('rect', { x: rx, y: ry, width: w * u, height: h * u, fill: PAL[ci] });
-      for (let c = 1; c < w; c++) el('line', { x1: rx + c * u, y1: ry, x2: rx + c * u, y2: ry + h * u, stroke: 'white', 'stroke-opacity': 0.45, 'stroke-width': 1.5 });
-      for (let r = 1; r < h; r++) el('line', { x1: rx, y1: ry + r * u, x2: rx + w * u, y2: ry + r * u, stroke: 'white', 'stroke-opacity': 0.45, 'stroke-width': 1.5 });
+      el('rect', { x: rx, y: ry, width: w * u, height: h * u, fill: PAL[ci], stroke: INK, 'stroke-width': 2 });
       const fs = Math.min(30, w * u * 0.38, h * u * 0.55);
-      if (fs >= 9) txt(rx + w * u / 2, ry + h * u / 2, w * h, { fill: 'white', 'font-size': fs, stroke: DARK[ci], 'stroke-width': 3, 'paint-order': 'stroke' });
+      if (fs >= 9) txt(rx + w * u / 2, ry + h * u / 2, w * h, { fill: txtOn(PAL[ci]), 'font-size': fs });
       parts.push({ h, w, ci });
     }
-    el('rect', { x: x0, y: y0, width: B * u, height: A * u, fill: 'none', stroke: '#2D2D2D', 'stroke-width': 3 });
+    el('rect', { x: x0, y: y0, width: B * u, height: A * u, fill: 'none', stroke: INK, 'stroke-width': 4 });
     // side lengths
-    for (let j = 0; j < xs.length - 1; j++) txt(x0 + (xs[j] + xs[j + 1]) / 2 * u, y0 - 18, xs[j + 1] - xs[j], { fill: COL_B, 'font-size': 24 });
-    for (let i = 0; i < ys.length - 1; i++) txt(x0 - 22, y0 + (ys[i] + ys[i + 1]) / 2 * u, ys[i + 1] - ys[i], { fill: COL_A, 'font-size': 24 });
+    for (let j = 0; j < xs.length - 1; j++) txt(x0 + (xs[j] + xs[j + 1]) / 2 * u, y0 - 18, xs[j + 1] - xs[j], { fill: COL_B_INK, 'font-size': 24 });
+    for (let i = 0; i < ys.length - 1; i++) txt(x0 - 22, y0 + (ys[i] + ys[i + 1]) / 2 * u, ys[i + 1] - ys[i], { fill: COL_A_INK, 'font-size': 24 });
     // split handles
     const vx = x0 + this.sx * u, hy = y0 + this.sy * u;
-    el('line', { x1: vx, y1: y0 - 4, x2: vx, y2: y0 + A * u + 4, stroke: '#2D2D2D', 'stroke-width': 3, 'stroke-dasharray': '6 5' });
-    el('line', { x1: x0 - 4, y1: hy, x2: x0 + B * u + 4, y2: hy, stroke: '#2D2D2D', 'stroke-width': 3, 'stroke-dasharray': '6 5' });
-    knob(vx, y0 + A * u + 22, '#2A70D0', p => { const v = clamp(Math.round((p.x - x0) / u), 0, B); if (v !== this.sx) { this.sx = v; this.draw(); } });
-    knob(x0 + B * u + 22, hy, '#D94F4F', p => { const v = clamp(Math.round((p.y - y0) / u), 0, A); if (v !== this.sy) { this.sy = v; this.draw(); } });
-    const sum = parts.map(p => `<span style="color:${DARK[p.ci]}">${p.w * p.h}</span>`).join(` ${PLUS} `);
+    el('line', { x1: vx, y1: y0 - 4, x2: vx, y2: y0 + A * u + 4, stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '6 5' });
+    el('line', { x1: x0 - 4, y1: hy, x2: x0 + B * u + 4, y2: hy, stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '6 5' });
+    knob(vx, y0 + A * u + 22, COL_B, p => { const v = clamp(Math.round((p.x - x0) / u), 0, B); if (v !== this.sx) { this.sx = v; this.draw(); } });
+    knob(x0 + B * u + 22, hy, COL_A, p => { const v = clamp(Math.round((p.y - y0) / u), 0, A); if (v !== this.sy) { this.sy = v; this.draw(); } });
+    const sum = parts.map(p => chip(PAL[p.ci], p.w * p.h)).join(` ${PLUS} `);
     eq(parts.length > 1 ? `${sum} ${EQ} ${R(A * B)}` : `${cA(A)} ${X} ${cB(B)} ${EQ} ${R(A * B)}`);
   },
   tools() { tool('↺', () => { this.reset(); this.draw(); }, false, 'reset split'); },
@@ -482,21 +490,21 @@ MODES.split = {
 // 4. number-line jumps ────────────────────────────────────
 MODES.jumps = {
   name: 'Jumps',
-  icon: `<line x1="3" y1="30" x2="37" y2="30" stroke="#2D2D2D" stroke-width="2"/><path d="M4 30 Q10 12 16 30 Q22 12 28 30 Q34 12 37 26" fill="none" stroke="#FF6B6B" stroke-width="3"/>`,
+  icon: `<line x1="3" y1="30" x2="37" y2="30" stroke="${INK}" stroke-width="2"/><path d="M4 30 Q10 12 16 30 Q22 12 28 30 Q34 12 37 26" fill="none" stroke="${COL_A}" stroke-width="3"/>`,
   a: [1, 10], b: [1, 10],
   draw(animated = false) {
     clear();
     const total = A * B, x0 = 30, L = 540, px = L / total;
     const lines = [
-      { y: 170, count: A, size: B, color: COL_A, dark: '#D94F4F', who: '🐸' },
-      { y: 360, count: B, size: A, color: COL_B, dark: '#2A70D0', who: '🐰' },
+      { y: 170, count: A, size: B, color: COL_A, dark: COL_A_INK, who: '🐸' },
+      { y: 360, count: B, size: A, color: COL_B, dark: COL_B_INK, who: '🐰' },
     ];
     lines.forEach(ln => {
-      el('line', { x1: x0 - 10, y1: ln.y, x2: x0 + L + 14, y2: ln.y, stroke: '#2D2D2D', 'stroke-width': 3, 'stroke-linecap': 'round' });
+      el('line', { x1: x0 - 10, y1: ln.y, x2: x0 + L + 14, y2: ln.y, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' });
       const tickEvery = px >= 5 ? 1 : 5;
       for (let t = 0; t <= total; t += tickEvery)
-        el('line', { x1: x0 + t * px, y1: ln.y - 5, x2: x0 + t * px, y2: ln.y + 5, stroke: '#BBB', 'stroke-width': 2 });
-      txt(x0, ln.y + 22, 0, { 'font-size': 16, fill: '#AAA' });
+        el('line', { x1: x0 + t * px, y1: ln.y - 5, x2: x0 + t * px, y2: ln.y + 5, stroke: INK, 'stroke-width': 2 });
+      txt(x0, ln.y + 22, 0, { 'font-size': 16 });
       ln.arcs = []; ln.labels = [];
       for (let i = 0; i < ln.count; i++) {
         const xa = x0 + i * ln.size * px, xb = x0 + (i + 1) * ln.size * px;
@@ -542,7 +550,7 @@ MODES.jumps = {
 // 5. stretch (scaling) ────────────────────────────────────
 MODES.stretch = {
   name: 'Stretch',
-  icon: `<rect x="4" y="7" width="12" height="7" rx="2" fill="#FFD166"/><rect x="4" y="27" width="32" height="7" rx="2" fill="#4ECDC4"/><g stroke="#BBB" stroke-width="1.5"><line x1="4" y1="14" x2="4" y2="27"/><line x1="10" y1="14" x2="20" y2="27"/><line x1="16" y1="14" x2="36" y2="27"/></g>`,
+  icon: `<rect x="4" y="7" width="12" height="7" rx="1" fill="${COL_B}" stroke="${INK}" stroke-width="1.5"/><rect x="4" y="27" width="32" height="7" rx="1" fill="${COL_M}" stroke="${INK}" stroke-width="1.5"/><g stroke="${INK}" stroke-width="1.5"><line x1="4" y1="14" x2="4" y2="27"/><line x1="10" y1="14" x2="20" y2="27"/><line x1="16" y1="14" x2="36" y2="27"/></g>`,
   a: [0, 4], b: [1, 8], aStep: 0.5,
   draw() {
     clear();
@@ -552,25 +560,25 @@ MODES.stretch = {
     const every = u >= 13 ? 1 : u >= 5 ? 2 : 5;
     for (let t = 0; t <= 4 * B; t++) {
       const big = t % every === 0;
-      el('line', { x1: x0 + t * u, y1: yB + bh, x2: x0 + t * u, y2: yB + bh + (big ? 14 : 7), stroke: '#CCC', 'stroke-width': 2 });
-      if (big) txt(x0 + t * u, yB + bh + 30, t, { 'font-size': 15, fill: '#BBB' });
+      el('line', { x1: x0 + t * u, y1: yB + bh, x2: x0 + t * u, y2: yB + bh + (big ? 14 : 7), stroke: INK, 'stroke-width': 2 });
+      if (big) txt(x0 + t * u, yB + bh + 30, t, { 'font-size': 15, fill: INK });
     }
-    // fan lines
+    // fan lines: the line through 1 is solid ink, the others are grey
     for (let n = 0; n <= B; n++)
       el('line', { x1: x0 + n * u, y1: yT + bh, x2: x0 + k * n * u, y2: yB,
-                   stroke: n === 1 ? '#F97316' : '#DDD', 'stroke-width': n === 1 ? 3 : 2 });
-    // rulers
-    el('rect', { x: x0, y: yT, width: B * u, height: bh, rx: 8, fill: PAL[1] });
-    if (k > 0) el('rect', { x: x0, y: yB, width: k * B * u, height: bh, rx: 8, fill: PAL[2] });
+                   stroke: n === 1 ? INK : PAL[9], 'stroke-width': n === 1 ? 3 : 2 });
+    // rulers: top = B (blue), bottom = A x B (green)
+    el('rect', { x: x0, y: yT, width: B * u, height: bh, rx: 4, fill: COL_B, stroke: INK, 'stroke-width': 2 });
+    if (k > 0) el('rect', { x: x0, y: yB, width: k * B * u, height: bh, rx: 4, fill: COL_M, stroke: INK, 'stroke-width': 2 });
     for (let n = 1; n < B; n++) {
-      el('line', { x1: x0 + n * u, y1: yT, x2: x0 + n * u, y2: yT + bh, stroke: 'white', 'stroke-width': 2 });
-      if (k > 0) el('line', { x1: x0 + k * n * u, y1: yB, x2: x0 + k * n * u, y2: yB + bh, stroke: 'white', 'stroke-width': 2 });
+      el('line', { x1: x0 + n * u, y1: yT, x2: x0 + n * u, y2: yT + bh, stroke: WHITE, 'stroke-width': 2 });
+      if (k > 0) el('line', { x1: x0 + k * n * u, y1: yB, x2: x0 + k * n * u, y2: yB + bh, stroke: WHITE, 'stroke-width': 2 });
     }
-    if (B > 1) txt(x0 + u, yT - 18, 1, { fill: '#F97316', 'font-size': 20 });
-    txt(x0 + B * u, yT - 18, B, { fill: COL_B, 'font-size': 26 });
-    if (k > 0) txt(x0 + k * u, yB - 20, fmt(k), { fill: COL_A, 'font-size': 22 });
-    if (k !== 1 && B > 1) txt(x0 + k * B * u, yB - 20, fmt(k * B), { fill: '#2FAF9F', 'font-size': 26 });
-    knob(x0 + k * B * u, yB + bh / 2, '#2FAF9F', p => {
+    if (B > 1) txt(x0 + u, yT - 18, 1, { fill: INK, 'font-size': 20 });
+    txt(x0 + B * u, yT - 18, B, { fill: COL_B_INK, 'font-size': 26 });
+    if (k > 0) txt(x0 + k * u, yB - 20, fmt(k), { fill: COL_A_INK, 'font-size': 22 });
+    if (k !== 1 && B > 1) txt(x0 + k * B * u, yB - 20, fmt(k * B), { fill: COL_M_INK, 'font-size': 26 });
+    knob(x0 + k * B * u, yB + bh / 2, COL_M, p => {
       const v = clamp(Math.round((p.x - x0) / (B * u) * 4) / 4, 0, 4);
       if (v !== A) { A = v; showNums(); this.draw(); }
     }, 18);
@@ -584,7 +592,7 @@ MODES.stretch = {
 // 6. crossing sticks (line multiplication) ────────────────
 MODES.sticks = {
   name: 'Sticks',
-  icon: `<g stroke-width="3" stroke-linecap="round"><line x1="6" y1="24" x2="22" y2="8" stroke="#FF6B6B"/><line x1="11" y1="29" x2="27" y2="13" stroke="#FF6B6B"/><line x1="16" y1="34" x2="32" y2="18" stroke="#FF6B6B"/><line x1="8" y1="11" x2="30" y2="33" stroke="#60A5FA"/><line x1="14" y1="5" x2="36" y2="27" stroke="#60A5FA"/></g>`,
+  icon: `<g stroke-width="3" stroke-linecap="round"><line x1="6" y1="24" x2="22" y2="8" stroke="${COL_A}"/><line x1="11" y1="29" x2="27" y2="13" stroke="${COL_A}"/><line x1="16" y1="34" x2="32" y2="18" stroke="${COL_A}"/><line x1="8" y1="11" x2="30" y2="33" stroke="${COL_B}"/><line x1="14" y1="5" x2="36" y2="27" stroke="${COL_B}"/></g>`,
   two: false,
   get a() { return this.two ? [11, 99] : [1, 9]; },
   get b() { return this.two ? [11, 99] : [1, 9]; },
@@ -609,21 +617,27 @@ MODES.sticks = {
     const span = Math.max((xMax - xMin + yMax - yMin) * c, 1);
     const s = Math.min(560 / span, 300 / span, 70);
     const P = (x, y) => { const [rx, ry] = rot(x, y); return [300 + rx * s, 185 + ry * s]; };
-    const lineCols = this.two ? [[COL_A, '#F97316'], [COL_B, '#A78BFA']] : [[COL_A], [COL_B]];
+    // the tens digit is dashed, the ones digit is solid; red = first number, blue = second
     let delay = 0;
     ys.forEach(o => { const [x1, y1] = P(xMin, o.p), [x2, y2] = P(xMax, o.p);
-      el('line', { x1, y1, x2, y2, stroke: lineCols[0][o.gi], 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 1, class: 'draw', style: `animation-delay:${delay}ms` }); delay += 90; });
+      const at = { x1, y1, x2, y2, stroke: COL_A, 'stroke-width': 5, 'stroke-linecap': 'round' };
+      if (o.gi) at['stroke-dasharray'] = '12 8';
+      else { at.pathLength = 1; at.class = 'draw'; at.style = `animation-delay:${delay}ms`; delay += 90; }
+      el('line', at); });
     xs.forEach(o => { const [x1, y1] = P(o.p, yMin), [x2, y2] = P(o.p, yMax);
-      el('line', { x1, y1, x2, y2, stroke: lineCols[1][o.gi], 'stroke-width': 5, 'stroke-linecap': 'round', pathLength: 1, class: 'draw', style: `animation-delay:${delay}ms` }); delay += 90; });
+      const at = { x1, y1, x2, y2, stroke: COL_B, 'stroke-width': 5, 'stroke-linecap': 'round' };
+      if (o.gi) at['stroke-dasharray'] = '12 8';
+      else { at.pathLength = 1; at.class = 'draw'; at.style = `animation-delay:${delay}ms`; delay += 90; }
+      el('line', at); });
     // crossings, grouped by place value
-    const PLACE = this.two ? { 2: ['#7050D0', 100], 1: ['#18A06A', 10], 0: ['#E0A820', 1] } : { 0: ['#2D2D2D', 1] };
+    const PLACE = this.two ? { 2: [PAL[3], 100], 1: [PAL[4], 10], 0: [PAL[0], 1] } : { 0: [INK, 1] };
     const clusters = {};
     delay += 300;
     ys.forEach(oy => xs.forEach(ox => {
       const place = this.two ? (1 - oy.gi) + (1 - ox.gi) : 0;
       const [x, y] = P(ox.p, oy.p);
       (clusters[place] = clusters[place] || []).push([x, y]);
-      el('circle', { cx: x, cy: y, r: Math.max(4, Math.min(9, s * 0.2)), fill: PLACE[place][0], stroke: 'white', 'stroke-width': 2,
+      el('circle', { cx: x, cy: y, r: Math.max(4, Math.min(9, s * 0.2)), fill: PLACE[place][0], stroke: PAPER, 'stroke-width': 2,
                      class: 'pop', style: `animation-delay:${delay}ms` });
       delay += 18;
     }));
@@ -632,11 +646,11 @@ MODES.sticks = {
     places.forEach(pl => {
       const pts = clusters[pl], cx = pts.reduce((t, p) => t + p[0], 0) / pts.length;
       const g = el('g', { class: 'pop', style: `animation-delay:${delay + 200}ms` });
-      el('rect', { x: cx - 30, y: 362, width: 60, height: 46, rx: 14, fill: PLACE[pl][0] }, g);
-      txt(cx, 385, pts.length, { fill: 'white', 'font-size': 26 }, g);
+      el('rect', { x: cx - 30, y: 362, width: 60, height: 46, rx: 4, fill: PLACE[pl][0], stroke: INK, 'stroke-width': 3 }, g);
+      txt(cx, 385, pts.length, { fill: txtOn(PLACE[pl][0]), 'font-size': 26 }, g);
     });
     if (this.two) {
-      const terms = places.map(pl => `<span style="color:${PLACE[pl][0]}">${clusters[pl].length}${pl ? '·' + PLACE[pl][1] : ''}</span>`);
+      const terms = places.map(pl => chip(PLACE[pl][0], `${clusters[pl].length}${pl ? '·' + PLACE[pl][1] : ''}`));
       eq(`${cA(A)} ${X} ${cB(B)} ${EQ} ${terms.join(` ${PLUS} `)} ${EQ} ${R(A * B)}`);
     } else {
       eq(`${cA(A)} ${X} ${cB(B)} ${EQ} ${R(A * B)}`);
@@ -658,7 +672,7 @@ MODES.sticks = {
 // 7. similar triangles ────────────────────────────────────
 MODES.triangles = {
   name: 'Triangles',
-  icon: `<path d="M4 34 L36 34 L36 6 Z" fill="#E9E2FF" stroke="#A78BFA" stroke-width="2"/><path d="M4 34 L16 34 L16 23.5 Z" fill="#4ECDC4"/>`,
+  icon: `<path d="M4 34 L36 34 L36 6 Z" fill="${TINT}" stroke="${COL_M}" stroke-width="2"/><path d="M4 34 L16 34 L16 23.5 Z" fill="${YEL}" stroke="${INK}" stroke-width="1.5"/>`,
   a: [0.5, 4], b: [0.5, 4], aStep: 0.5, bStep: 0.5,
   draw(scaleT = null) {
     clear();
@@ -668,32 +682,33 @@ MODES.triangles = {
       : Math.min(120, 520 / Math.max(B, 1, A * B * dx) , 325 / (Math.max(A * B, A, 1) * Math.sin(ang)));
     const on1 = v => [O[0] + v * u, O[1]], on2 = v => [O[0] + v * u * dx, O[1] + v * u * dy];
     const far = 30;
-    el('line', { x1: O[0], y1: O[1], x2: O[0] + 560, y2: O[1], stroke: '#CCC', 'stroke-width': 3 });
-    el('line', { x1: O[0], y1: O[1], x2: on2(far)[0], y2: on2(far)[1], stroke: '#CCC', 'stroke-width': 3 });
+    el('line', { x1: O[0], y1: O[1], x2: O[0] + 560, y2: O[1], stroke: PAL[9], 'stroke-width': 3 });
+    el('line', { x1: O[0], y1: O[1], x2: on2(far)[0], y2: on2(far)[1], stroke: PAL[9], 'stroke-width': 3 });
     // integer ticks on both rays
     for (let t = 1; t * u < 560; t++) {
-      const [x, y] = on1(t); el('line', { x1: x, y1: y - 6, x2: x, y2: y + 6, stroke: '#CCC', 'stroke-width': 2 });
-      const [x2, y2] = on2(t); if (y2 > 0) el('line', { x1: x2 - 6 * dy, y1: y2 + 6 * dx, x2: x2 + 6 * dy, y2: y2 - 6 * dx, stroke: '#CCC', 'stroke-width': 2 });
+      const [x, y] = on1(t); el('line', { x1: x, y1: y - 6, x2: x, y2: y + 6, stroke: INK, 'stroke-width': 2 });
+      const [x2, y2] = on2(t); if (y2 > 0) el('line', { x1: x2 - 6 * dy, y1: y2 + 6 * dx, x2: x2 + 6 * dy, y2: y2 - 6 * dx, stroke: INK, 'stroke-width': 2 });
     }
     const p1 = on1(1), pb = on1(B), qa = on2(A), qab = on2(A * B);
     const poly = pts => pts.map(p => p.join(',')).join(' ');
-    el('polygon', { points: poly([O, pb, qab]), fill: PAL[3], 'fill-opacity': 0.18, stroke: PAL[3], 'stroke-width': 2 });
-    el('polygon', { points: poly([O, p1, qa]), fill: PAL[2], 'fill-opacity': 0.55 });
-    el('line', { x1: p1[0], y1: p1[1], x2: qa[0], y2: qa[1], stroke: '#2FAF9F', 'stroke-width': 4 });
-    el('line', { x1: pb[0], y1: pb[1], x2: qab[0], y2: qab[1], stroke: '#7050D0', 'stroke-width': 4, 'stroke-dasharray': '10 7' });
+    // big triangle = the product (green); small triangle = 1 and a (yellow)
+    el('polygon', { points: poly([O, pb, qab]), fill: COL_M, 'fill-opacity': 0.25, stroke: COL_M, 'stroke-width': 3 });
+    el('polygon', { points: poly([O, p1, qa]), fill: YEL, 'fill-opacity': 0.9 });
+    el('line', { x1: p1[0], y1: p1[1], x2: qa[0], y2: qa[1], stroke: INK, 'stroke-width': 4 });
+    el('line', { x1: pb[0], y1: pb[1], x2: qab[0], y2: qab[1], stroke: INK, 'stroke-width': 4, 'stroke-dasharray': '10 7' });
     if (scaleT !== null) {
       const ps = on1(scaleT), qs = on2(A * scaleT);
-      el('line', { x1: ps[0], y1: ps[1], x2: qs[0], y2: qs[1], stroke: '#F97316', 'stroke-width': 5 });
-      el('circle', { cx: qs[0], cy: qs[1], r: 7, fill: '#F97316' });
+      el('line', { x1: ps[0], y1: ps[1], x2: qs[0], y2: qs[1], stroke: INK, 'stroke-width': 5 });
+      el('circle', { cx: qs[0], cy: qs[1], r: 7, fill: INK });
     }
     // labels
-    txt(p1[0], p1[1] + 30, 1, { fill: '#2FAF9F', 'font-size': 22 });
-    txt(pb[0], pb[1] + 34, fmt(B), { fill: COL_B, 'font-size': 26 });
-    txt(qa[0] - 22, qa[1] - 14, fmt(A), { fill: COL_A, 'font-size': 26 });
-    txt(qab[0] - 30, qab[1] - 18, fmt(A * B), { fill: '#7050D0', 'font-size': 28 });
-    el('circle', { cx: O[0], cy: O[1], r: 6, fill: '#2D2D2D' });
-    el('circle', { cx: p1[0], cy: p1[1], r: 7, fill: '#2FAF9F' });
-    el('circle', { cx: qab[0], cy: qab[1], r: 8, fill: '#7050D0' });
+    txt(p1[0], p1[1] + 30, 1, { fill: INK, 'font-size': 22 });
+    txt(pb[0], pb[1] + 34, fmt(B), { fill: COL_B_INK, 'font-size': 26 });
+    txt(qa[0] - 22, qa[1] - 14, fmt(A), { fill: COL_A_INK, 'font-size': 26 });
+    txt(qab[0] - 30, qab[1] - 18, fmt(A * B), { fill: COL_M_INK, 'font-size': 28 });
+    el('circle', { cx: O[0], cy: O[1], r: 6, fill: INK });
+    el('circle', { cx: p1[0], cy: p1[1], r: 7, fill: INK });
+    el('circle', { cx: qab[0], cy: qab[1], r: 8, fill: COL_M });
     knob(pb[0], pb[1], COL_B, p => { const v = clamp(Math.round((p.x - O[0]) / u * 10) / 10, 0.5, 4); if (v !== B) { B = v; showNums(); this.draw(); } }, 14);
     knob(qa[0], qa[1], COL_A, p => {
       const v = clamp(Math.round(((p.x - O[0]) * dx + (p.y - O[1]) * dy) / u * 10) / 10, 0.5, 4);
@@ -716,27 +731,27 @@ MODES.triangles = {
 // 8. times-table circle ───────────────────────────────────
 MODES.circle = {
   name: 'Circle',
-  icon: `<circle cx="20" cy="20" r="16" fill="none" stroke="#DDD" stroke-width="2"/><path d="M4 20 C 8 2, 26 0, 34 12 M4 20 C 8 38, 26 40, 34 28 M4 20 L20 4 M4 20 L20 36" fill="none" stroke="#F472B6" stroke-width="2"/>`,
+  icon: `<circle cx="20" cy="20" r="16" fill="none" stroke="${PAL[9]}" stroke-width="2"/><path d="M4 20 C 8 2, 26 0, 34 12 M4 20 C 8 38, 26 40, 34 28 M4 20 L20 4 M4 20 L20 36" fill="none" stroke="${INK}" stroke-width="2"/>`,
   pickers: false,
   n: 60, m: 2, playing: false,
   draw() {
     clear();
     const n = this.n, m = this.m, cx = 300, cy = 210, r = 195;
     const pt = i => { const t = Math.PI + 2 * Math.PI * i / n; return [cx + r * Math.cos(t), cy - r * Math.sin(t)]; };
-    el('circle', { cx, cy, r, fill: 'none', stroke: '#EEE', 'stroke-width': 3 });
+    el('circle', { cx, cy, r, fill: 'none', stroke: PAL[9], 'stroke-width': 2 });
     const g = el('g', { 'stroke-width': n > 120 ? 1 : 1.6, 'stroke-opacity': 0.85, fill: 'none' });
     for (let i = 0; i < n; i++) {
       const [x1, y1] = pt(i), [x2, y2] = pt(i * m);
-      el('line', { x1, y1, x2, y2, stroke: `hsl(${330 + i / n * 200},80%,58%)` }, g);
+      el('line', { x1, y1, x2, y2, stroke: `hsl(${330 + i / n * 200},80%,45%)` }, g);
     }
-    if (n <= 60) for (let i = 0; i < n; i++) { const [x, y] = pt(i); el('circle', { cx: x, cy: y, r: 3, fill: '#999' }); }
-    // highlight one example: i → i×m
+    if (n <= 60) for (let i = 0; i < n; i++) { const [x, y] = pt(i); el('circle', { cx: x, cy: y, r: 3, fill: INK }); }
+    // highlight one example: i → i×m (red = the number, blue = where it lands)
     const ex = n <= 60 ? 3 : 0;
     if (ex) {
       const [x1, y1] = pt(ex), [x2, y2] = pt(ex * m);
-      el('line', { x1, y1, x2, y2, stroke: '#2D2D2D', 'stroke-width': 3 });
-      el('circle', { cx: x1, cy: y1, r: 7, fill: COL_A });
-      el('circle', { cx: x2, cy: y2, r: 7, fill: COL_B });
+      el('line', { x1, y1, x2, y2, stroke: INK, 'stroke-width': 3 });
+      el('circle', { cx: x1, cy: y1, r: 7, fill: COL_A, stroke: INK, 'stroke-width': 2 });
+      el('circle', { cx: x2, cy: y2, r: 7, fill: COL_B, stroke: INK, 'stroke-width': 2 });
     }
     eq(ex ? `${cA(ex)} → ${cA(ex)} ${X} ${R(fmt(m))} ${EQ} ${cB(fmt(ex * m))}` : `${X} ${R(m.toFixed(2))}`);
   },
@@ -767,7 +782,7 @@ function primeFactors(n) { const f = []; for (let p = 2; p * p <= n; p++) while 
 MODES.dots = {
   name: 'Dots',
   icon: `${[0,1,2].map(i => { const a = -Math.PI/2 + i*2*Math.PI/3, x = 20 + 11*Math.cos(a), y = 21 + 11*Math.sin(a);
-           return [0,1,2,3].map(j => { const b = j*Math.PI/2 + Math.PI/4; return `<circle cx="${(x + 4.5*Math.cos(b)).toFixed(1)}" cy="${(y + 4.5*Math.sin(b)).toFixed(1)}" r="2.4" fill="${['#FF6B6B','#4ECDC4','#A78BFA'][i]}"/>`; }).join(''); }).join('')}`,
+           return [0,1,2,3].map(j => { const b = j*Math.PI/2 + Math.PI/4; return `<circle cx="${(x + 4.5*Math.cos(b)).toFixed(1)}" cy="${(y + 4.5*Math.sin(b)).toFixed(1)}" r="2.4" fill="${[PAL[0],PAL[6],PAL[3]][i]}" stroke="${INK}" stroke-width="0.6"/>`; }).join(''); }).join('')}`,
   a: [1, 12], b: [1, 12],
   primes: false,
   layout(list, depth = 0) {
@@ -794,10 +809,10 @@ MODES.dots = {
     const L = this.layout(shape.filter(v => v > 1));
     const sc = Math.min(195 / L.r, 40);
     L.pts.forEach(([x, y, g], i) => el('circle', { cx: 300 + x * sc, cy: 210 + y * sc, r: Math.max(2.5, Math.min(sc * 0.9, 24)),
-      fill: PAL[g % 10], class: 'pop', style: `animation-delay:${i * 8}ms` }));
+      fill: PAL[g % 10], stroke: INK, 'stroke-width': 1.5, class: 'pop', style: `animation-delay:${i * 8}ms` }));
     const f = list.filter(v => v > 1);
     eq(this.primes && f.length
-      ? `${f.map((p, i) => `<span style="color:${i ? '#888' : DARK[0]}">${p}</span>`).join(` ${X} `)} ${EQ} ${R(A * B)}`
+      ? `${f.map((p, i) => `<span style="color:${i ? MUTED : INK}">${p}</span>`).join(` ${X} `)} ${EQ} ${R(A * B)}`
       : `${cA(A)} ${X} ${cB(B)} ${EQ} ${R(A * B)}`);
   },
   tools() {
@@ -809,7 +824,7 @@ MODES.dots = {
 // 10. the times table ─────────────────────────────────────
 MODES.table = {
   name: 'Table',
-  icon: `<g>${[0,1,2,3].map(r => [0,1,2,3].map(c => `<rect x="${4+c*8.2}" y="${4+r*8.2}" width="7" height="7" rx="1.5" fill="${r<2&&c<3?'#4ECDC4':'#EEE'}"/>`).join('')).join('')}</g>`,
+  icon: `<g>${[0,1,2,3].map(r => [0,1,2,3].map(c => `<rect x="${4+c*8.2}" y="${4+r*8.2}" width="7" height="7" rx="1" fill="${r<2&&c<3?COL_M:'#e7e2d6'}" stroke="${INK}" stroke-width="0.6"/>`).join('')).join('')}</g>`,
   a: [1, 12], b: [1, 12],
   same: false, squares: false,
   draw() {
@@ -817,19 +832,19 @@ MODES.table = {
     const N = 12, cs = 30.5, x0 = 300 - (N + 1) * cs / 2, y0 = 12;
     const prod = A * B;
     for (let i = 1; i <= N; i++) {
-      txt(x0 + (i + 0.5) * cs, y0 + cs / 2, i, { fill: i === B ? COL_B : '#BBB', 'font-size': 16 });
-      txt(x0 + cs / 2, y0 + (i + 0.5) * cs, i, { fill: i === A ? COL_A : '#BBB', 'font-size': 16 });
+      txt(x0 + (i + 0.5) * cs, y0 + cs / 2, i, { fill: i === B ? COL_B_INK : MUTED, 'font-size': 16 });
+      txt(x0 + cs / 2, y0 + (i + 0.5) * cs, i, { fill: i === A ? COL_A_INK : MUTED, 'font-size': 16 });
     }
-    const hover = el('rect', { x: x0 + cs, y: y0 + cs, width: 0, height: 0, fill: 'none', stroke: '#F97316', 'stroke-width': 3, rx: 4, 'pointer-events': 'none' });
+    const hover = el('rect', { x: x0 + cs, y: y0 + cs, width: 0, height: 0, fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '6 4', rx: 4, 'pointer-events': 'none' });
     for (let r = 1; r <= N; r++) for (let c = 1; c <= N; c++) {
       const inside = r <= A && c <= B, v = r * c;
-      let fill = inside ? (r === A && c === B ? '#2FAF9F' : '#C9F1EE') : '#F7F2EA';
-      if (this.squares && r === c && !inside) fill = '#FFE9A8';
+      let fill = inside ? (r === A && c === B ? COL_M : TINT) : '#f3efe6';
+      if (this.squares && r === c && !inside) fill = YEL;
       const g = el('g', { class: 'cell-hit' });
-      el('rect', { x: x0 + c * cs + 1, y: y0 + r * cs + 1, width: cs - 2, height: cs - 2, rx: 5, fill,
-                   stroke: this.same && v === prod ? '#F97316' : 'none', 'stroke-width': 3 }, g);
+      el('rect', { x: x0 + c * cs + 1, y: y0 + r * cs + 1, width: cs - 2, height: cs - 2, rx: 4, fill,
+                   stroke: this.same && v === prod ? INK : 'none', 'stroke-width': 3 }, g);
       txt(x0 + (c + 0.5) * cs, y0 + (r + 0.5) * cs, v,
-          { 'font-size': v >= 100 ? 11 : 13, fill: r === A && c === B ? 'white' : inside ? '#2A8F88' : '#B5A894' }, g);
+          { 'font-size': v >= 100 ? 11 : 13, fill: r === A && c === B ? txtOn(COL_M) : inside ? INK : MUTED }, g);
       g.addEventListener('pointerenter', () => { hover.setAttribute('width', c * cs); hover.setAttribute('height', r * cs); });
       g.addEventListener('pointerleave', () => { hover.setAttribute('width', 0); hover.setAttribute('height', 0); });
       g.addEventListener('click', () => { A = r; B = c; showNums(); this.draw(); });
@@ -837,8 +852,8 @@ MODES.table = {
     stage.appendChild(hover);
     if (this.same) {
       const ways = [];
-      for (let r = 1; r <= N; r++) if (prod % r === 0 && prod / r <= N) ways.push(`${r}×${prod / r}`);
-      eq(`${R(prod)} ${EQ} ${ways.map(w => `<span style="color:#F97316">${w}</span>`).join(' · ')}`);
+      for (let r = 1; r <= N; r++) if (prod % r === 0 && prod / r <= N) ways.push(chip(YEL, `${r}×${prod / r}`));
+      eq(`${R(prod)} ${EQ} ${ways.join(' ')}`);
     } else {
       eq(`${cA(A)} ${X} ${cB(B)} ${EQ} ${R(prod)}`);
     }
