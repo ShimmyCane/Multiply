@@ -1,0 +1,115 @@
+/* Look: "Comic Strip", green accent (Multiply). Every colour and box rule for the site lives here.
+   Load it AFTER css/kit.css so the settings drawer takes the same look.
+   Colours are read by the JavaScript too (getComputedStyle), so change them here only.
+   Text colours are chosen for at least 4.5:1 against their fill. */
+
+:root {
+  --ink: #111111;              /* outlines, body text, shadows */
+  --paper: #fffdf6;            /* page background (over the dot grid) */
+  --white: #ffffff;            /* cards, tabs, drawer */
+  --dots: #f2d1c9;             /* dot grid on the page */
+
+  --accent: #2a9d4b;           /* Multiply green: main accent, active states, primary buttons, the product (A x B) */
+  --accent-ink: #14532d;       /* dark green: headings, and the product as text */
+  --accent2: #ffd400;          /* yellow: secondary, hover, highlights, "same" and "square" ways */
+  --accent3: #3a86ff;          /* blue: fill for the second number */
+  --danger: #ff3b30;           /* red: fill for the first number */
+  --danger-ink: #c00000;       /* dark red: the first number as text on paper */
+
+  /* meanings: the first number is red, the second is blue, the product is green, in every view */
+  --first: var(--danger);
+  --first-ink: var(--danger-ink);
+  --second: var(--accent3);
+  --second-ink: var(--accent3);
+  --product: var(--accent);
+  --product-ink: var(--accent-ink);
+  --product-tint: #d6f0dc;     /* pale green: cells inside a rectangle */
+  --empty: #ffffff;            /* empty grid cells */
+  --muted: #555555;            /* secondary text on paper */
+
+  /* group colours: none of these is red, blue or green, so a group never reads as the first number, the second number or the product */
+  --g0: #ffd400;  /* yellow */
+  --g1: #ff8c00;  /* orange */
+  --g2: #ff4fa3;  /* pink */
+  --g3: #7b2cbf;  /* purple */
+  --g4: #00a6a6;  /* teal */
+  --g5: #8b5a2b;  /* brown */
+  --g6: #7cc7ff;  /* sky */
+  --g7: #b8e35a;  /* lime */
+  --g8: #1d2f6f;  /* navy */
+  --g9: #9a9a9a;  /* grey */
+
+  --line: 3px solid var(--ink);
+  --hard: 4px 4px 0 var(--ink);
+  --radius: 4px;
+  --font-display: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ink);
+  background: radial-gradient(var(--dots) 1.4px, transparent 1.6px) 0 0 / 12px 12px, var(--paper);
+  /* settings drawer colours (css/kit.css reads these from body) */
+  --kit-bg: var(--white);
+  --kit-ink: var(--ink);
+  --kit-accent: var(--accent);
+  --kit-line: var(--ink);
+  --kit-font: var(--font-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-ink);
+  line-height: 1.05;
+}
+
+button {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- settings drawer (kit.css classes, restyled; kit.css itself is shared across repos) ---------- */
+.kit-gear {
+  border: var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--ink);
+  width: 60px; height: 60px; font-size: 24px; line-height: 54px;
+  box-shadow: var(--hard);
+}
+.kit-drawer {
+  background: var(--white); color: var(--ink);
+  border-left: var(--line);
+  box-shadow: none;
+  font-size: 17px;
+}
+.kit-drawer[hidden] { display: none; }
+.kit-head { background: var(--white); border-bottom: var(--line); }
+.kit-head h2 { font-size: 28px; }
+.kit-close, .kit-btn, .kit-mini, .kit-select {
+  min-height: 44px; border: var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.kit-btn { background: var(--accent); color: var(--ink); }
+.kit-mini { min-height: 38px; }
+.kit-danger { color: var(--danger-ink); }
+.kit-section { border-bottom: 2px solid var(--ink); }
+.kit-section h3 { font-family: var(--font-display); text-transform: uppercase; color: var(--accent-ink); font-size: 22px; }
+.kit-hint, .kit-where, .kit-note-head, .kit-empty { opacity: 1; color: var(--muted); }
+.kit-text {
+  border: var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--ink); font-weight: 700;
+}
+.kit-note { border-top: 2px dashed var(--ink); }
+.kit-done .kit-note-text { text-decoration: line-through; opacity: 1; color: var(--muted); }
+.kit-log-entry h4 { font-family: var(--font-display); text-transform: uppercase; color: var(--accent-ink); }
+.kit-scrim { background: rgba(17, 17, 17, 0.35); }
+.kit-gear:focus-visible, .kit-btn:focus-visible, .kit-mini:focus-visible, .kit-close:focus-visible, .kit-text:focus-visible, .kit-select:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 3px;
+}

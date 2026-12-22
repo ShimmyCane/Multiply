@@ -5,63 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>About Multiplication 2.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FFF9F0; --mul: #4ECDC4; --mul-b: #2AA099;
-    --grid-border: #E8D5C0; --text-dark: #2D2D2D;
-    --shadow: 0 4px 0 rgba(0,0,0,0.10);
-  }
+  /* Layout only. Colours and box rules come from css/look.css. */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text-dark);
-    padding: 24px 16px 96px; line-height: 1.55;
-    background-image:
-      radial-gradient(circle at 20% 10%, #FFE4E1 0%, transparent 35%),
-      radial-gradient(circle at 80% 90%, #E0F7FA 0%, transparent 35%);
-  }
-  main { max-width: 760px; margin: 0 auto; }
-  h1 { font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 6px; }
-  .lede { color: #666; margin-bottom: 24px; font-size: 1.05rem; }
-  h2 { font-family: 'Fredoka One', cursive; font-size: 1.35rem; margin: 30px 0 12px; }
+  body { padding: 24px 16px 104px; line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3rem); margin-bottom: 8px; }
+  .lede { color: var(--ink); font-weight: 700; margin-bottom: 22px; font-size: 1.1rem; }
+  h2 { font-size: 1.7rem; margin: 32px 0 14px; }
 
   .card {
-    background: white; border: 3px solid var(--grid-border); border-radius: 20px;
-    box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 14px;
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard); padding: 16px 20px; margin-bottom: 18px;
   }
-  .card h3 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 4px; }
-  .card h3 a { color: var(--text-dark); }
-  .card h3 a:hover { color: var(--mul-b); }
-  .card p { margin-top: 6px; }
+  .card h3 { font-family: var(--font-display); text-transform: uppercase; font-size: 1.3rem; margin-bottom: 6px; color: var(--ink); }
+  .card h3 a { color: var(--accent-ink); }
+  .card h3 a:hover { background: var(--accent2); }
+  .card p { margin-top: 6px; font-weight: 400; }
   .tag {
-    display: inline-block; font-family: 'Fredoka One', cursive; font-size: 0.85rem;
-    background: #E6FAF8; color: var(--mul-b); border-radius: 50px;
-    padding: 2px 10px; margin: 2px 4px 2px 0; text-decoration: none;
+    display: inline-block; font-family: var(--font-display); text-transform: uppercase; font-size: 0.95rem;
+    background: var(--accent2); color: var(--ink);
+    border: var(--line); border-radius: 2px;
+    padding: 2px 10px; margin: 4px 6px 4px 0; text-decoration: none;
   }
-  .tag:hover { background: var(--mul); color: white; }
-  .label { font-weight: 900; color: var(--mul-b); }
-  .label.liked { color: #D94F4F; }
+  .tag:hover { background: var(--accent); }
+  .label { font-weight: 900; color: var(--accent-ink); }
+  .label.liked { color: var(--first-ink); }
 
-  .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
   .modes a {
-    display: block; background: white; border: 3px solid var(--grid-border); border-radius: 16px;
-    padding: 10px 12px; text-decoration: none; color: var(--text-dark); box-shadow: var(--shadow);
+    display: block; background: var(--white); border: var(--line); border-radius: var(--radius);
+    padding: 10px 12px; text-decoration: none; color: var(--ink); box-shadow: var(--hard);
   }
-  .modes a b { font-family: 'Fredoka One', cursive; font-weight: normal; display: block; font-size: 1.05rem; }
-  .modes a span { font-size: 0.88rem; color: #777; }
-  .modes a:hover { border-color: var(--mul); }
+  .modes a b { font-family: var(--font-display); text-transform: uppercase; font-weight: normal; display: block; font-size: 1.25rem; }
+  .modes a span { font-size: 0.98rem; color: var(--ink); font-weight: 400; }
+  .modes a:hover { background: var(--accent2); }
 
-  .corner { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
-  .corner a {
-    height: 48px; padding: 0 16px; display: flex; align-items: center;
-    border-radius: 50px; text-decoration: none; font-family: 'Fredoka One', cursive;
-    background: var(--mul); color: white; box-shadow: 0 5px 0 var(--mul-b);
+  .topnav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .topnav a {
+    font-family: var(--font-display); text-transform: uppercase; font-size: 1.05rem;
+    padding: 6px 14px; background: var(--white); color: var(--ink);
+    border: var(--line); border-radius: var(--radius); text-decoration: none; box-shadow: var(--hard);
   }
-  .corner a.plain { background: white; color: var(--text-dark); border: 3px solid var(--grid-border); box-shadow: var(--shadow); }
+  .topnav a:hover { background: var(--accent2); }
 </style>
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/look.css">
 </head>
 <body>
 <main>
+  <nav class="topnav" aria-label="pages">
+    <a href="index.html">Start</a>
+    <a href="index.html#gridTool">1.0 grid</a>
+    <a href="multiply2.html">2.0 views</a>
+  </nav>
   <h1>About Multiplication 2.0</h1>
   <p class="lede">
     Multiplication isn't one idea. It's several pictures that all give the same answer.
@@ -145,9 +142,28 @@
   </div>
 </main>
 
-<div class="corner">
-  <a class="plain" href="index.html">1.0</a>
-  <a href="multiply2.html">× 2.0</a>
-</div>
+<script src="js/kit.js"></script>
+<script>
+  Kit.init({ site: 'Multiply', version: '2.0.0', date: '2026-12-21', key: 'multiply',
+    log: [
+    { version: '2.0.0', date: '2026-12-21', changes: [
+      'Start screen on the first page: Groups, Array, Split, and All ten ways.',
+      'Settings drawer (⚙️) on every page: About this version, This page, Notes for improvement, Version log.',
+      'Notes are saved on this device only and sent nowhere.',
+      'Page links moved from the bottom-right corner so they no longer sit under the ⚙️ button.',
+      'Research, schematic, TODO and convo files added (research/, schematic.md, TODO.md, convo/).',
+      'Previous site kept in Archive/V1.'
+    ] },
+    { version: '2.0', date: '2026-10-26', changes: [
+      'Multiplication 2.0 (git 01c7e39): ten visual ways behind a menu: Groups, Array, Split, Jumps, Stretch, Sticks, Triangles, Circle, Dots, Table.',
+      'About page with sources and what each view took from them.',
+      'Add and Multiply grid at 1.3.0: groups colour rows or columns of the rectangle; flip keeps the picker numbers; hold-to-repeat cannot stick; the grid fits phone widths; tap shows numbers on touch.'
+    ] },
+    { version: 'initial', date: '2026-10-10', changes: [
+      'First commit (git 0cf49ba): the Add and Multiply grid. The commit message has no version number or description.'
+    ] }
+  ] });
+  Kit.setContext('About page');
+</script>
 </body>
 </html>

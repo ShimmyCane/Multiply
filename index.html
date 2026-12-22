@@ -4,187 +4,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Add and Multiply</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FFF9F0;
-    --add-a: #FF6B6B; --add-a-b: #E05555;
-    --add-b: #FFD166; --add-b-b: #E0A820;
-    --mul:   #4ECDC4; --mul-b:   #3AB9B0;
-    --grid-border: #E8D5C0;
-    --text-dark: #2D2D2D;
-    --shadow: 0 4px 0 rgba(0,0,0,0.12);
-  }
-
+  /* Layout only. Colours and box rules come from css/look.css. */
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 10px 90px;
-    background-image:
-      radial-gradient(circle at 20% 20%, #FFE4E1 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, #E0F7FA 0%, transparent 40%);
+    padding: 20px 12px 96px;
     user-select: none;
   }
 
   h1 {
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: var(--text-dark);
-    margin-bottom: 4px;
-    letter-spacing: 1px;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    margin-bottom: 16px;
   }
-  .subtitle {
-    font-size: 0.85rem;
-    color: #AAA;
-    margin-bottom: 22px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+
+  /* ── start here ── */
+  .start { width: calc(100% - 8px); max-width: 572px; margin-bottom: 20px; }
+  .start-grid { min-width: 0; }
+  .start-grid > * { min-width: 0; }
+  @media (max-width: 500px) {
+    .start-btn { min-height: 92px; font-size: 1.15rem; padding: 8px 4px; }
+    .start-btn small { font-size: 0.8rem; line-height: 1.2; }
   }
+  .start h2 { font-size: 1.5rem; text-align: center; margin-bottom: 12px; }
+  .start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .start-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 104px; padding: 10px 12px;
+    border: var(--line); border-radius: var(--radius); box-shadow: var(--hard);
+    text-decoration: none; color: var(--ink);
+    font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.5px;
+    background: var(--accent2);
+  }
+  .start-btn:nth-child(2) { background: var(--accent3); }
+  .start-btn:nth-child(3) { background: var(--danger); color: var(--ink); }
+  .start-btn small { font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; text-transform: none; letter-spacing: 0; }
+  .start-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+  .start-btn.wide { grid-column: 1 / -1; background: var(--accent); color: var(--ink); }
+  .grid-tool-note { font-family: var(--font-display); text-transform: uppercase; font-size: 1rem; color: var(--muted); text-align: center; margin: 4px 0 16px; }
 
   /* ── number pickers ── */
   .controls {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: flex; align-items: center; gap: 16px; margin-bottom: 22px;
+    flex-wrap: wrap; justify-content: center;
   }
-  .num-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .num-label {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.85rem; color: #AAA;
-    text-transform: uppercase; letter-spacing: 1px;
-  }
+  .num-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .num-label { font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
   .num-control {
     display: flex; align-items: center;
-    background: white; border-radius: 50px;
-    box-shadow: var(--shadow); overflow: hidden;
-    border: 3px solid var(--grid-border);
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard); overflow: hidden;
   }
   .num-btn {
-    width: 44px; height: 44px;
-    font-size: 1.4rem; font-weight: 900;
-    border: none; background: transparent;
-    cursor: pointer; color: var(--text-dark);
-    font-family: 'Fredoka One', cursive;
-    line-height: 1; touch-action: none;
-    -webkit-user-select: none;
+    width: 52px; height: 52px;
+    font-size: 1.6rem; border: none; background: transparent;
+    cursor: pointer; color: var(--ink);
+    line-height: 1; touch-action: none; -webkit-user-select: none;
   }
-  .num-btn:hover  { background: #F0F0F0; }
-  .num-btn:active { background: #E4E4E4; }
-
+  .num-btn:hover  { background: var(--accent2); }
+  .num-btn:active { background: var(--accent); }
   .num-display {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.6rem; min-width: 48px;
-    text-align: center; color: var(--text-dark);
+    font-family: var(--font-display); font-size: 1.9rem; min-width: 52px;
+    text-align: center; color: var(--ink);
     transition: transform 0.08s;
   }
+  #dispA { color: var(--first-ink); }
+  #dispB { color: var(--second-ink); }
   .num-display.bump { transform: scale(1.3); }
+  .divider { font-family: var(--font-display); font-size: 2rem; text-transform: uppercase; }
 
-  .divider {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.8rem; color: #CCC;
-  }
-
-  /* ── mode toggle pill ── */
+  /* ── mode toggle ── */
   .toggle-pill {
-    display: flex; background: white;
-    border-radius: 24px; padding: 5px; gap: 5px;
-    box-shadow: 0 5px 0 rgba(0,0,0,0.10);
-    border: 3px solid var(--grid-border);
-    margin-bottom: 18px;
+    display: flex; background: var(--white);
+    border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard); overflow: hidden;
+    margin-bottom: 22px;
   }
   .op-btn {
     display: flex; align-items: center; gap: 8px;
-    padding: 10px 22px; border-radius: 18px; border: none;
-    font-family: 'Fredoka One', cursive; font-size: 1.15rem;
-    cursor: pointer; color: #BBB; background: transparent;
-    transition: background 0.2s, color 0.2s, transform 0.1s, box-shadow 0.1s;
-    letter-spacing: 0.5px;
+    padding: 12px 26px; border: none; border-radius: 0;
+    font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.5px;
+    cursor: pointer; color: var(--ink); background: var(--white);
   }
-  .op-btn .sym { font-size: 1.5rem; line-height: 1; }
-  .op-btn.add.active { background: var(--add-a); color: white; box-shadow: 0 4px 0 #CC4444; transform: translateY(-1px); }
-  .op-btn.mul.active { background: var(--mul);   color: white; box-shadow: 0 4px 0 #2AA099; transform: translateY(-1px); }
-  .op-btn:not(.active):hover { background: #F5F0EA; color: #888; }
+  .op-btn + .op-btn { border-left: var(--line); }
+  .op-btn .sym { font-size: 1.6rem; line-height: 1; }
+  .op-btn.add.active { background: var(--first); }
+  .op-btn.mul.active { background: var(--product); }
+  .op-btn:not(.active):hover { background: var(--accent2); }
 
   /* ── grid ── */
-  .grid-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .grid-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
   #grid {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     gap: 4px; padding: 14px;
-    background: white; border-radius: 20px;
-    box-shadow: 0 8px 0 rgba(0,0,0,0.10);
-    border: 3px solid var(--grid-border);
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard);
     position: relative;
   }
   #grid.clickable { cursor: pointer; }
 
   .cell {
-    width: min(44px, calc((100vw - 92px) / 10));
-    height: min(44px, calc((100vw - 92px) / 10));
-    border-radius: 6px;
-    background: #F5EFE6;
-    border: 2px solid var(--grid-border);
-    transition: background 0.15s, border-color 0.15s;
+    width: min(44px, calc((100vw - 110px) / 10));
+    height: min(44px, calc((100vw - 110px) / 10));
+    border-radius: 2px;
+    background: var(--empty);
+    border: 3px solid var(--ink);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(0.58rem, 1.1vw, 0.76rem);
+    font-family: var(--font-display);
+    font-size: clamp(0.7rem, 1.2vw, 0.9rem);
     color: transparent;
     position: relative;
   }
 
-  /* ── colored states ── */
-  .cell.ca  { background: var(--add-a); border-color: var(--add-a-b); }
-  .cell.cb  { background: var(--add-b); border-color: var(--add-b-b); }
-  .cell.cm  { background: var(--mul);   border-color: var(--mul-b);   }
-  /* group cells: bg/border set inline by JS */
+  /* colour states: first number red, second number blue, product green */
+  .cell.ca { background: var(--first); }
+  .cell.cb { background: var(--second); }
+  .cell.cm { background: var(--product); }
 
   /* reveal numbers on hover (add / rect modes) */
-  #grid:hover .cell.ca, #grid.nums .cell.ca { color: rgba(255,255,255,0.75); }
-  #grid:hover .cell.cb, #grid.nums .cell.cb { color: rgba(110,70,0,0.65); }
-  #grid:hover .cell.cm, #grid.nums .cell.cm { color: rgba(255,255,255,0.75); }
+  #grid:hover .cell.ca, #grid.nums .cell.ca { color: var(--ink); }
+  #grid:hover .cell.cb, #grid.nums .cell.cb { color: var(--ink); }
+  #grid:hover .cell.cm, #grid.nums .cell.cm { color: var(--ink); }
 
-  /* last cell: 50% bigger, bold inner ring */
+  /* last cell: bigger, with an inner paper ring */
   .cell.last {
-    font-size: clamp(0.9rem, 1.7vw, 1.14rem);
-    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.65);
+    font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+    box-shadow: inset 0 0 0 3px var(--paper);
   }
-  #grid:hover .cell.ca.last, #grid.nums .cell.ca.last { color: white; }
-  #grid:hover .cell.cb.last, #grid.nums .cell.cb.last { color: rgba(90,55,0,0.95); }
-  #grid:hover .cell.cm.last, #grid.nums .cell.cm.last { color: white; }
 
-  /* group cells: suppress text, show tooltip on individual cell hover */
-  .cell.cg {
-    color: transparent !important;
-    overflow: visible;
-  }
-  /* group edge outlines (white border on outer sides of each group) */
-  .cell.ge-t { border-top:    3px solid rgba(255,255,255,0.9); }
-  .cell.ge-b { border-bottom: 3px solid rgba(255,255,255,0.9); }
-  .cell.ge-l { border-left:   3px solid rgba(255,255,255,0.9); }
-  .cell.ge-r { border-right:  3px solid rgba(255,255,255,0.9); }
+  /* group cells: suppress text, show a caption on hover */
+  .cell.cg { color: transparent !important; overflow: visible; }
+  /* thick ink edges on the outer sides of each group */
+  .cell.ge-t { border-top-width: 7px; }
+  .cell.ge-b { border-bottom-width: 7px; }
+  .cell.ge-l { border-left-width: 7px; }
+  .cell.ge-r { border-right-width: 7px; }
 
   .cell.cg::after {
     content: attr(data-tip);
     position: absolute;
-    bottom: calc(100% + 7px);
+    bottom: calc(100% + 8px);
     left: 50%; transform: translateX(-50%);
-    background: rgba(20,15,5,0.88);
-    color: white;
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.72rem;
+    background: var(--white); color: var(--ink);
+    border: var(--line); border-radius: 16px;
+    font-family: var(--font-body); font-weight: 700; font-size: 0.8rem;
     white-space: nowrap;
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 4px 12px;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.12s;
@@ -193,111 +164,99 @@
   .cell.cg:hover::after { opacity: 1; }
 
   /* ── legend ── */
-  .legend {
-    display: flex; gap: 12px;
-    flex-wrap: wrap; justify-content: center;
-    min-height: 20px;
-  }
-  .legend-item {
-    display: flex; align-items: center; gap: 5px;
-    font-size: 0.8rem; font-weight: 700; color: #555;
-  }
-  .ldot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 22px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+  .ldot { width: 18px; height: 18px; border: 3px solid var(--ink); border-radius: 2px; flex-shrink: 0; }
 
-  /* ── click hint ── */
-  .click-hint {
-    font-size: 0.78rem; font-weight: 700;
-    color: #BBB; text-align: center; min-height: 1.1em;
-  }
+  .click-hint { font-size: 1rem; font-weight: 700; color: var(--muted); text-align: center; min-height: 1.2em; }
 
   /* ── equation card ── */
   .eq-card {
-    margin-top: 20px;
-    background: white; border-radius: 22px;
-    padding: 16px 34px;
-    box-shadow: 0 6px 0 rgba(0,0,0,0.10);
-    border: 3px solid var(--grid-border);
-    text-align: center; min-width: 210px;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    margin-top: 22px;
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    box-shadow: var(--hard);
+    padding: 16px 34px 18px;
+    text-align: center; min-width: 230px;
   }
-  .eq-card.mode-add { border-color: var(--add-a); box-shadow: 0 6px 0 #CC4444; }
-  .eq-card.mode-mul { border-color: var(--mul);   box-shadow: 0 6px 0 #2AA099; }
-
   .eq-label {
-    font-size: 0.7rem; font-weight: 900;
-    text-transform: uppercase; letter-spacing: 1.5px;
-    color: #BBB; margin-bottom: 6px;
+    display: inline-block;
+    font-family: var(--font-display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px;
+    padding: 3px 10px; border: var(--line); border-radius: 2px;
+    background: var(--accent2); color: var(--ink);
+    margin-bottom: 10px;
   }
+  .mode-add .eq-label { background: var(--first); }
+  .mode-mul .eq-label { background: var(--product); }
   .eq-text {
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    color: var(--text-dark);
-    display: flex; align-items: center;
-    justify-content: center; gap: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .eq-text .op  { color: #CCC; }
-  .eq-text .ans { transition: color 0.3s; }
-  .mode-add .eq-text .op, .mode-add .eq-text .ans { color: var(--add-a); }
-  .mode-mul .eq-text .op, .mode-mul .eq-text .ans { color: var(--mul); }
+  .eq-text .op { color: var(--ink); }
+  .eq-text .ans { color: var(--ink); }
+  .mode-add .eq-text .op, .mode-add .eq-text .ans { color: var(--first-ink); }
+  .mode-mul .eq-text .op, .mode-mul .eq-text .ans { color: var(--product-ink); }
 
   /* ── read-aloud bar ── */
   .audio-bar {
-    margin-top: 16px;
-    display: flex; align-items: center; gap: 10px;
-    background: white; border-radius: 50px;
-    padding: 8px 20px;
-    box-shadow: var(--shadow);
-    border: 3px solid var(--grid-border);
+    margin-top: 18px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--white); border: var(--line); border-radius: var(--radius);
+    padding: 10px 18px;
+    box-shadow: var(--hard);
   }
-  .audio-icon { font-size: 1.2rem; line-height: 1; opacity: 0.4; transition: opacity 0.2s; }
-  .audio-bar.on .audio-icon.on-icon { opacity: 1; }
-  .audio-bar:not(.on) .audio-icon.off-icon { opacity: 0.8; }
+  .audio-icon { font-size: 1.3rem; line-height: 1; }
+  .audio-bar:not(.on) .audio-icon.on-icon { opacity: 0.35; }
+  .audio-bar.on .audio-icon.off-icon { opacity: 0.35; }
+  .audio-lbl { font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; color: var(--ink); }
 
-  .audio-lbl {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.95rem; color: #BBB;
-    transition: color 0.2s;
-  }
-  .audio-bar.on .audio-lbl { color: var(--text-dark); }
-
-  /* toggle switch */
-  .sw { position: relative; width: 50px; height: 26px; cursor: pointer; flex-shrink: 0; }
+  /* square switch */
+  .sw { position: relative; width: 54px; height: 28px; cursor: pointer; flex-shrink: 0; }
   .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
   .sw-track {
     position: absolute; inset: 0;
-    background: #DDD; border-radius: 50px;
-    transition: background 0.2s;
+    background: var(--white); border: var(--line); border-radius: 2px;
   }
-  .sw input:checked ~ .sw-track { background: var(--mul); }
+  .sw input:checked ~ .sw-track { background: var(--product); }
   .sw-thumb {
-    position: absolute; top: 3px; left: 3px;
-    width: 20px; height: 20px;
-    background: white; border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    position: absolute; top: 5px; left: 5px;
+    width: 16px; height: 16px;
+    background: var(--ink);
     transition: transform 0.2s;
   }
-  .sw input:checked ~ .sw-thumb { transform: translateX(24px); }
+  .sw input:checked ~ .sw-thumb { transform: translateX(26px); }
+  .sw input:focus-visible ~ .sw-track { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-  /* ── corner link to 2.0 ── */
+  /* ── corner link to 2.0 (not used on this page; kept for the shared layout) ── */
   .v2-link {
     position: fixed; right: 16px; bottom: 16px; z-index: 50;
     display: flex; align-items: center; gap: 6px;
-    padding: 12px 18px; border-radius: 50px;
-    background: var(--mul); color: white; text-decoration: none;
-    font-family: 'Fredoka One', cursive; font-size: 1.1rem;
-    box-shadow: 0 5px 0 #2AA099;
-    transition: transform 0.1s, box-shadow 0.1s;
+    padding: 12px 18px; border-radius: var(--radius);
+    background: var(--product); color: var(--ink); text-decoration: none;
+    font-family: var(--font-display); font-size: 1.1rem; text-transform: uppercase;
+    border: var(--line); box-shadow: var(--hard);
   }
-  .v2-link:hover  { transform: translateY(-2px); box-shadow: 0 7px 0 #2AA099; }
-  .v2-link:active { transform: translateY(3px);  box-shadow: 0 2px 0 #2AA099; }
-  .v2-link .sym { font-size: 1.4rem; line-height: 1; }
-  @media (max-width: 500px) { .v2-link { padding: 9px 14px; font-size: 1rem; } }
+  .v2-link:active { transform: translate(4px, 4px); box-shadow: none; }
 </style>
+  <link rel="stylesheet" href="css/kit.css">
+  <link rel="stylesheet" href="css/look.css">
 </head>
 <body>
 
 <h1>Add and Multiply</h1>
-<p class="subtitle">v1.3.0</p>
+
+<section class="start" aria-labelledby="startHead">
+  <h2 id="startHead">Start here: pick a picture</h2>
+  <div class="start-grid">
+    <a class="start-btn" href="multiply2.html#groups">Groups<small>bags of the same size</small></a>
+    <a class="start-btn" href="multiply2.html#array">Array<small>rows and columns</small></a>
+    <a class="start-btn" href="multiply2.html#split">Split<small>cut it into parts</small></a>
+    <a class="start-btn wide" href="multiply2.html">All ten ways<small>pick one from the ☰ menu</small></a>
+  </div>
+</section>
+
+<p class="grid-tool-note" id="gridTool">Grid tool · v1.3.0</p>
 
 <!-- pickers -->
 <div class="controls">
@@ -361,7 +320,6 @@
   <span class="audio-lbl">Read aloud</span>
 </div>
 
-<a class="v2-link" href="multiply2.html" title="Multiplication 2.0"><span class="sym">×</span> 2.0 →</a>
 
 <script>
 // ── state ─────────────────────────────────────────────────
@@ -373,18 +331,8 @@ let holdTimer = null, holdInterval = null;
 let floodTimers = [];
 
 // ── palette (10 colors) ───────────────────────────────────
-const PAL = [
-  ['#FF6B6B','#D94F4F'],
-  ['#FFD166','#C9A010'],
-  ['#4ECDC4','#2FAF9F'],
-  ['#A78BFA','#7050D0'],
-  ['#F97316','#C05808'],
-  ['#34D399','#18A06A'],
-  ['#60A5FA','#2A70D0'],
-  ['#F472B6','#C03880'],
-  ['#FACC15','#C09000'],
-  ['#86EFAC','#3A9A60'],
-];
+// group colours come from css/look.css (--g0 to --g9)
+const PAL = [0,1,2,3,4,5,6,7,8,9].map(i => 'var(--g' + i + ')');
 
 function ordinal(n) {
   const v = n % 100;
@@ -439,15 +387,13 @@ function applyCell(idx) {
   if (d.last) cell.classList.add('last');
 
   if (d.groupIdx >= 0) {
-    const [bg, bdr] = PAL[d.groupIdx % PAL.length];
-    cell.style.background = bg;
-    cell.style.borderColor = bdr;
+    cell.style.background = PAL[d.groupIdx % PAL.length];
 
     // tooltip
     const size = mulView === 'groups-a' ? numB : numA;
     cell.setAttribute('data-tip', `${ordinal(d.groupIdx + 1)} group of ${size}`);
 
-    // edge outlines on the outer sides of each row / column group
+    // thick ink edges on the outer sides of each row / column group
     const r = Math.floor(idx / 10), c = idx % 10;
     if (mulView === 'groups-a') {
       cell.classList.add('ge-t', 'ge-b');
@@ -485,6 +431,7 @@ function renderNow() {
 
 // ── UI update ─────────────────────────────────────────────
 function updateUI() {
+  if (window.Kit) Kit.setContext(mode === 'add' ? 'Add grid' : mulView === 'rect' ? 'Multiply grid' : mulView === 'groups-a' ? 'Multiply: rows as groups' : 'Multiply: columns as groups');
   // equation card
   const card = document.getElementById('eqCard');
   card.className = 'eq-card ' + (mode==='add' ? 'mode-add' : 'mode-mul');
@@ -503,19 +450,19 @@ function updateUI() {
 
   if (mode === 'add') {
     leg.innerHTML =
-      `<div class="legend-item"><div class="ldot" style="background:var(--add-a)"></div>First group (${numA})</div>` +
-      `<div class="legend-item"><div class="ldot" style="background:var(--add-b)"></div>Second group (${numB})</div>`;
+      `<div class="legend-item"><div class="ldot" style="background:var(--first)"></div>First group (${numA})</div>` +
+      `<div class="legend-item"><div class="ldot" style="background:var(--second)"></div>Second group (${numB})</div>`;
     hint.textContent = '👆 Tap the grid to show numbers';
   } else if (mulView === 'rect') {
     leg.innerHTML =
-      `<div class="legend-item"><div class="ldot" style="background:var(--mul)"></div>${numA} rows × ${numB} cols = ${numA*numB}</div>`;
+      `<div class="legend-item"><div class="ldot" style="background:var(--product)"></div>${numA} rows × ${numB} cols = ${numA*numB}</div>`;
     hint.textContent = '👆 Click the grid to see groups';
   } else {
     const groups = mulView==='groups-a' ? numA : numB;
     const size   = mulView==='groups-a' ? numB : numA;
     let swatches = '';
     for (let g = 0; g < groups; g++) {
-      swatches += `<div class="legend-item"><div class="ldot" style="background:${PAL[g%PAL.length][0]}"></div>Group ${g+1}</div>`;
+      swatches += `<div class="legend-item"><div class="ldot" style="background:${PAL[g%PAL.length]}"></div>Group ${g+1}</div>`;
     }
     leg.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">${swatches}</div>`;
     hint.textContent = `${groups} groups of ${size} = ${numA*numB} · 👆 Click to ` +
@@ -604,6 +551,41 @@ gridEl.addEventListener('click', () => {
 // ── init ──────────────────────────────────────────────────
 updateUI();
 renderNow();
+
+// ── reset (settings drawer) ───────────────────────────────
+function resetNums() {
+  numA = 5; numB = 8; mulView = 'rect';
+  document.getElementById('dispA').textContent = numA;
+  document.getElementById('dispB').textContent = numB;
+  updateUI(); flood();
+}
+</script>
+<script src="js/kit.js"></script>
+<script>
+  Kit.init({ site: 'Multiply', version: '2.0.0', date: '2026-12-21', key: 'multiply',
+    log: [
+    { version: '2.0.0', date: '2026-12-21', changes: [
+      'Start screen on the first page: Groups, Array, Split, and All ten ways.',
+      'Settings drawer (⚙️) on every page: About this version, This page, Notes for improvement, Version log.',
+      'Notes are saved on this device only and sent nowhere.',
+      'Page links moved from the bottom-right corner so they no longer sit under the ⚙️ button.',
+      'Research, schematic, TODO and convo files added (research/, schematic.md, TODO.md, convo/).',
+      'Previous site kept in Archive/V1.'
+    ] },
+    { version: '2.0', date: '2026-10-26', changes: [
+      'Multiplication 2.0 (git 01c7e39): ten visual ways behind a menu: Groups, Array, Split, Jumps, Stretch, Sticks, Triangles, Circle, Dots, Table.',
+      'About page with sources and what each view took from them.',
+      'Add and Multiply grid at 1.3.0: groups colour rows or columns of the rectangle; flip keeps the picker numbers; hold-to-repeat cannot stick; the grid fits phone widths; tap shows numbers on touch.'
+    ] },
+    { version: 'initial', date: '2026-10-10', changes: [
+      'First commit (git 0cf49ba): the Add and Multiply grid. The commit message has no version number or description.'
+    ] }
+  ] });
+  Kit.addSection('This page', function (box) {
+    var p = document.createElement('p'); p.textContent = 'Grid tool only. Put the numbers back to 5 and 8.'; box.appendChild(p);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kit-btn'; b.textContent = 'Reset numbers';
+    b.addEventListener('click', resetNums); box.appendChild(b);
+  });
 </script>
 </body>
 </html>
